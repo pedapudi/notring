@@ -60,15 +60,15 @@
       4.9
      ],
      [
-      82.2,
+      78.2,
       4.9
      ],
      [
-      83.0,
+      79.0,
       4.1000000000000005
      ],
      [
-      83.0,
+      79.0,
       0
      ],
      [
@@ -200,7 +200,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 85.0,
+    "distance": 81.0,
     "operation": "intersect",
     "targets": [
      "Barrel"
@@ -220,19 +220,19 @@
    "params": {
     "points": [
      [
-      79.0,
+      74.6,
       0.65
      ],
      [
-      83.1,
+      79.1,
       0.65
      ],
      [
-      83.1,
+      79.1,
       -0.65
      ],
      [
-      79.0,
+      74.6,
       -0.65
      ]
     ],
@@ -252,6 +252,20 @@
     "targets": [
      "Barrel"
     ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Barrel"
+    ],
+    "color": "#30343b",
+    "pbr": {
+     "metallic": 0.35,
+     "roughness": 0.45,
+     "dielectric_ior": 1.5
+    }
    }
   }
  ]

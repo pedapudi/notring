@@ -25,13 +25,26 @@ P = dict(
     stub_L=22.0, collar_L=5.0, tenon_L=11.0,
     ten_major=10.5, ten_neck=9.6, ring_w=1.4,
     bar_L=72.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
-    tail_L=11.0,
+    tail_L=7.0,
     cap_L=45.0, cap_end=1.5,
-    key_s=9.0, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
+    key_s=3.4, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
     hair_x=8.0, hair_w=0.5, hair_r=6.0,   # hairline reveal ring, distance from each closed end
-    slot_s=7.0, slot_w=1.3, slot_floor_d=9.3,   # keyway on the stub (floor dia)
+    slot_s=2.6, slot_w=1.3, slot_floor_d=9.3,   # keyway on the stub (floor dia)
 )
 P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon corners)
+
+# Finish palette (render only): dark anodise body, natural-anodise section, steel nib.
+FINISH = {
+    "Cap":     dict(color="#30343b", pbr=dict(metallic=0.35, roughness=0.45, dielectric_ior=1.5)),
+    "Barrel":  dict(color="#30343b", pbr=dict(metallic=0.35, roughness=0.45, dielectric_ior=1.5)),
+    "Section": dict(color="#dfe3e8", pbr=dict(metallic=0.45, roughness=0.35, dielectric_ior=1.5)),
+    "Pin":     dict(color="#c3c8ce", pbr=dict(metallic=0.5, roughness=0.3, dielectric_ior=1.5)),
+    "NibTube": dict(color="#e7e9ec", pbr=dict(metallic=0.5, roughness=0.25, dielectric_ior=1.5)),
+    "Feed":    dict(color="#141518", pbr=dict(metallic=0.0, roughness=0.55, dielectric_ior=1.5)),
+    "Housing": dict(color="#2b2d32", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
+}
+def paint(names):
+    return [{"command": "appearance.assign", "params": dict(bodies=[n], **FINISH[n])} for n in names]
 
 T = (1, 0.0)
 def tx(x): return T[1] + T[0]*x
@@ -92,7 +105,7 @@ def cap():
            {"command": "sketch.circle.center", "params": {"center": [tx(kx), 0], "diameter": p['key_d']}},
            {"command": "sketch.finish", "params": {}},
            {"command": "solid.extrude", "params": {"distance": zf - (p['slot_floor_d']/2 + 0.1), "direction": "negative", "body_name": "Pin"}}]
-    return st
+    return st + paint(["Cap", "Pin"])
 
 def section():
     p = P; rs = p['stub_d']/2; rd = p['det_d']/2; Rc = p['Rc']; ch = p['ch']
@@ -106,7 +119,7 @@ def section():
            (xe, rb), (p['hs_depth'], rb), (p['hs_depth'], rm), (0.3, rm)]
     st = revolve(pts, "Section") + octagon("Section", -1, xe+1)
     st += top_cut("Section", "Key", -0.1, Ls - p['slot_s'], p['slot_w'], p['slot_floor_d']/2, ["Section"])
-    return st
+    return st + paint(["Section"])
 
 def barrel():
     p = P; Rc = p['Rc']; ch = p['ch']; rs = p['stub_d']/2; rd = p['det_d']/2
@@ -120,7 +133,7 @@ def barrel():
     pts[0] = (ch, Rc); pts.append((0, Rc-ch))
     st = revolve(pts, "Barrel") + octagon("Barrel", -1, xt+1)
     st += top_cut("Barrel", "Key", L + p['slot_s'], xt + 0.1, p['slot_w'], p['slot_floor_d']/2, ["Barrel"])
-    return st
+    return st + paint(["Barrel"])
 
 def nib_unit():
     """Simplified JoWo #6 unit in section-local coords (x=0 at stub tip face, nib points to -x).
@@ -141,7 +154,7 @@ def nib_unit():
            {"command": "sketch.circle.center", "params": {"center": [-9.5, 0], "diameter": 1.0}},
            {"command": "sketch.finish", "params": {}},
            {"command": "solid.extrude", "params": {"distance": 5, "start_offset": -1, "operation": "cut", "targets": ["NibTube"]}}]
-    return st
+    return st + paint(["Housing", "Feed", "NibTube"])
 
 if __name__ == "__main__":
     run(cap(), "cap"); run(section(), "section"); run(barrel(), "barrel"); run(nib_unit(), "nib")

@@ -207,7 +207,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     9.0,
+     3.4,
      0
     ],
     "diameter": 1.0
@@ -240,7 +240,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     9.0,
+     3.4,
      0
     ],
     "diameter": 1.0
@@ -256,6 +256,34 @@
     "distance": 1.5999999999999996,
     "direction": "negative",
     "body_name": "Pin"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Cap"
+    ],
+    "color": "#30343b",
+    "pbr": {
+     "metallic": 0.35,
+     "roughness": 0.45,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pin"
+    ],
+    "color": "#c3c8ce",
+    "pbr": {
+     "metallic": 0.5,
+     "roughness": 0.3,
+     "dielectric_ior": 1.5
+    }
    }
   }
  ]

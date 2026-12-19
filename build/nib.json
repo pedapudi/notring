@@ -298,6 +298,48 @@
      "NibTube"
     ]
    }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Housing"
+    ],
+    "color": "#2b2d32",
+    "pbr": {
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Feed"
+    ],
+    "color": "#141518",
+    "pbr": {
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "NibTube"
+    ],
+    "color": "#e7e9ec",
+    "pbr": {
+     "metallic": 0.5,
+     "roughness": 0.25,
+     "dielectric_ior": 1.5
+    }
+   }
   }
  ]
 }
