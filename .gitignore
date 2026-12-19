@@ -1,3 +1,4 @@
 build/*.sc
 build/*.bak
 __pycache__/
+scratch/

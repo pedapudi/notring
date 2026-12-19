@@ -8,27 +8,28 @@ N-sided prism. T = (sign, offset) places a part's local x into world x (used by 
 import json, math
 
 P = dict(
+    corner=0.45,        # prism corner break: distance cut back along each edge (0 = sharp)
     N=6,                # sides of the body prism (6 = hexagon, 8 = octagon)
-    AF=13.2,            # across-flats (body)
+    AF=12.7,            # across-flats (body)
     ch=1.3,             # end chamfer on the turned envelope (cuts the corners, Kaweco-style)
-    stub_d=10.2,        # sealing stub OD (section nose, barrel tail)
-    det_d=9.6,          # detent groove bottom dia
+    stub_d=9.8,         # sealing stub OD (section nose, barrel tail)
+    det_d=9.4,          # detent groove bottom dia
     det_s=5.0,          # detent centre, from cap-mouth seat plane
     det_w=1.2,
-    cap_bore=10.5,
-    gl_d=11.5,          # cap O-ring gland bottom dia (ring 10 x 0.8)
+    cap_bore=10.1,
+    gl_d=11.1,          # cap O-ring gland bottom dia (ring 9.5 x 0.8)
     gl_w=1.2,
     glA=1.8, glB=5.0,   # gland centres from mouth
     hs_major=7.4, hs_minor=6.9,   # JoWo #6 housing thread M7.4x0.5 (Beaufort Ink tap tt/7.4x0.5)
-    sec_bore=7.9, hs_depth=8.0,
+    sec_bore=7.7, hs_depth=8.0,
     stub_L=22.0, collar_L=5.0, tenon_L=11.0,
     ten_major=10.5, ten_neck=9.6, ring_w=1.4,
-    bar_L=68.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
+    bar_L=72.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
     tail_L=11.0,
     cap_L=45.0, cap_end=1.5,
     key_s=9.0, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
-    hair_x=8.0, hair_w=0.5, hair_r=6.3,   # hairline reveal ring, distance from each closed end
-    slot_s=7.0, slot_w=1.3, slot_floor_d=9.6,   # keyway on the stub (floor dia)
+    hair_x=8.0, hair_w=0.5, hair_r=6.0,   # hairline reveal ring, distance from each closed end
+    slot_s=7.0, slot_w=1.3, slot_floor_d=9.3,   # keyway on the stub (floor dia)
 )
 P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon corners)
 
@@ -50,7 +51,14 @@ def octagon(name, x0, x1):
     """Intersect body `name` with an N-sided prism (flat on +Z) between local x0..x1."""
     a = P['AF']/2; n = P['N']; rc = a/math.cos(math.pi/n)
     # vertices at angles 90deg +- 180/n ... so that a flat faces +Z (sketch x=Y, y=Z)
-    pts = [[round(rc*math.cos(math.pi/2 + math.pi/n + 2*math.pi*k/n), 6), round(rc*math.sin(math.pi/2 + math.pi/n + 2*math.pi*k/n), 6)] for k in range(n)]
+    V = [(rc*math.cos(math.pi/2 + math.pi/n + 2*math.pi*k/n), rc*math.sin(math.pi/2 + math.pi/n + 2*math.pi*k/n)) for k in range(n)]
+    t = P['corner']; pts = []
+    for k in range(n):
+        v, pv, nx = V[k], V[k-1], V[(k+1) % n]
+        def toward(o):
+            d = math.hypot(o[0]-v[0], o[1]-v[1]); return (v[0]+(o[0]-v[0])/d*t, v[1]+(o[1]-v[1])/d*t)
+        pts += [toward(pv), toward(nx)] if t > 0 else [v]
+    pts = [[round(x, 6), round(y, 6)] for x, y in pts]
     lo, hi = sorted((tx(x0), tx(x1)))
     return [{"command": "sketch.create", "params": {"plane": "YZ", "offset": lo, "name": "Prism_"+name}},
             {"command": "sketch.line", "params": {"points": pts, "closed": True}},
