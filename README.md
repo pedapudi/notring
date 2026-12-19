@@ -1,6 +1,6 @@
 # Fountain pen (drafting-tool style)
 
-JoWo #6 nib (housing thread M7.4x0.5), international converter. Octagonal (Kaweco Special / Rhodia scRipt style) turned+milled aluminium for JLCCNC.
+JoWo #6 nib (housing thread M7.4x0.5), international converter. Hexagonal (Rhodia scRipt / Kaweco Special style; `N` in gen.py) turned+milled aluminium for JLCCNC.
 
     python3 gen.py && python3 asm.py     # writes build/*.json
     SC=~/git/solidcraft/target/release/solidcraft-cli

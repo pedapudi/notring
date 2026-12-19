@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Octagonal drafting-style fountain pen: SolidCraft script generator.
+"""Hexagonal drafting-style fountain pen: SolidCraft script generator.
 
 Reference pens: Kaweco Special (octagonal body, flat chamfered ends) and Rhodia scRipt (faceted aluminium body).
 All dims mm. Turned parts are half-sections (x axial, y radius) revolved about X, then trimmed to an
-octagonal prism. T = (sign, offset) places a part's local x into world x (used by asm.py).
+N-sided prism. T = (sign, offset) places a part's local x into world x (used by asm.py).
 """
 import json, math
 
 P = dict(
-    AF=13.2,            # octagon across-flats (body)
-    ch=0.8,             # end chamfer on the turned envelope (cuts the corners, Kaweco-style)
+    N=6,                # sides of the body prism (6 = hexagon, 8 = octagon)
+    AF=13.2,            # across-flats (body)
+    ch=1.3,             # end chamfer on the turned envelope (cuts the corners, Kaweco-style)
     stub_d=10.2,        # sealing stub OD (section nose, barrel tail)
     det_d=9.6,          # detent groove bottom dia
     det_s=5.0,          # detent centre, from cap-mouth seat plane
@@ -28,7 +29,7 @@ P = dict(
     key_s=11.0, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
     slot_s=7.5, slot_w=1.3, slot_floor_d=9.6,   # keyway on the stub (floor dia)
 )
-P['Rc'] = P['AF']/2/math.cos(math.radians(22.5))   # turned envelope radius (octagon corners)
+P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon corners)
 
 T = (1, 0.0)
 def tx(x): return T[1] + T[0]*x
@@ -45,11 +46,12 @@ def revolve(pts, name):
             {"command": "solid.revolve", "params": {"axis": {"type": "world", "axis": "X"}, "angle": 360, "body_name": name}}]
 
 def octagon(name, x0, x1):
-    """Intersect body `name` with an octagonal prism between local x0..x1 (flats facing +-Y, +-Z)."""
-    a = P['AF']/2; t = math.tan(math.radians(22.5))*a
+    """Intersect body `name` with an N-sided prism (flat on +Z) between local x0..x1."""
+    a = P['AF']/2; n = P['N']; rc = a/math.cos(math.pi/n)
+    # vertices at angles 90deg +- 180/n ... so that a flat faces +Z (sketch x=Y, y=Z)
+    pts = [[round(rc*math.cos(math.pi/2 + math.pi/n + 2*math.pi*k/n), 6), round(rc*math.sin(math.pi/2 + math.pi/n + 2*math.pi*k/n), 6)] for k in range(n)]
     lo, hi = sorted((tx(x0), tx(x1)))
-    pts = [[t, a], [a, t], [a, -t], [t, -a], [-t, -a], [-a, -t], [-a, t], [-t, a]]
-    return [{"command": "sketch.create", "params": {"plane": "YZ", "offset": lo, "name": "Oct_"+name}},
+    return [{"command": "sketch.create", "params": {"plane": "YZ", "offset": lo, "name": "Prism_"+name}},
             {"command": "sketch.line", "params": {"points": pts, "closed": True}},
             {"command": "sketch.finish", "params": {}},
             {"command": "solid.extrude", "params": {"distance": hi-lo, "operation": "intersect", "targets": [name]}}]
