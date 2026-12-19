@@ -23,11 +23,12 @@ P = dict(
     sec_bore=7.9, hs_depth=8.0,
     stub_L=22.0, collar_L=5.0, tenon_L=11.0,
     ten_major=10.5, ten_neck=9.6, ring_w=1.4,
-    bar_L=70.0, bar_land=10.9, bar_minor=9.7, conv_bore=8.4,
-    tail_L=14.0,
+    bar_L=68.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
+    tail_L=11.0,
     cap_L=45.0, cap_end=1.5,
-    key_s=11.0, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
-    slot_s=7.5, slot_w=1.3, slot_floor_d=9.6,   # keyway on the stub (floor dia)
+    key_s=9.0, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
+    hair_x=8.0, hair_w=0.5, hair_r=6.3,   # hairline reveal ring, distance from each closed end
+    slot_s=7.0, slot_w=1.3, slot_floor_d=9.6,   # keyway on the stub (floor dia)
 )
 P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon corners)
 
@@ -70,7 +71,8 @@ def cap():
     L = p['cap_L']; xe = L - p['cap_end']
     gA, gB, gw = p['glA'], p['glB'], p['gl_w']/2
     pts = [(ch, Rc), (0, Rc-ch), (0, rb+0.6), (0.5, rb), (gA-gw, rb), (gA-gw, rg), (gA+gw, rg), (gA+gw, rb),
-           (gB-gw, rb), (gB-gw, rg), (gB+gw, rg), (gB+gw, rb), (xe, rb), (xe, 0), (L, 0), (L, Rc-ch), (L-ch, Rc)]
+           (gB-gw, rb), (gB-gw, rg), (gB+gw, rg), (gB+gw, rb), (xe, rb), (xe, 0), (L, 0), (L, Rc-ch), (L-ch, Rc),
+           (L-p['hair_x']+p['hair_w'], Rc), (L-p['hair_x']+p['hair_w'], p['hair_r']), (L-p['hair_x'], p['hair_r']), (L-p['hair_x'], Rc)]
     st = revolve(pts, "Cap") + octagon("Cap", -1, L+1)
     # alignment pin: dowel pressed into a radial hole in the +Z flat; its tip rides in the stub keyway
     zf = p['AF']/2; kx = p['key_s']; r = p['key_d']/2
@@ -104,7 +106,7 @@ def barrel():
     xd = L + p['det_s']; xt = L + Lt
     rl = p['bar_land']/2; rm = p['bar_minor']/2; rc = p['conv_bore']/2
     xl = 2.2; xth = p['tenon_L'] + 0.6; xend = L - 4.0
-    pts = [(0, Rc), (L-ch, Rc), (L, Rc-ch), (L, rs), (xd-hw-0.3, rs), (xd-hw, rd), (xd+hw, rd), (xd+hw+0.3, rs), (xt-0.8, rs), (xt, rs-0.8),
+    pts = [(0, Rc), (L-p['hair_x'], Rc), (L-p['hair_x'], p['hair_r']), (L-p['hair_x']+p['hair_w'], p['hair_r']), (L-p['hair_x']+p['hair_w'], Rc), (L-ch, Rc), (L, Rc-ch), (L, rs), (xd-hw-0.3, rs), (xd-hw, rd), (xd+hw, rd), (xd+hw+0.3, rs), (xt-0.8, rs), (xt, rs-0.8),
            (xt, 0), (xend, 0), (xend, rc), (xth, rc), (xth, rm), (xl, rm), (xl, rl), (0.4, rl), (0, rl+0.4)]
     pts = [(ch, Rc)] + pts[1:] + [(0, Rc-ch)] if False else pts
     pts[0] = (ch, Rc); pts.append((0, Rc-ch))
