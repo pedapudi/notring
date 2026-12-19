@@ -1,0 +1,157 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_Cap"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0.5,
+      6.5
+     ],
+     [
+      0,
+      6.0
+     ],
+     [
+      0,
+      5.75
+     ],
+     [
+      0.5,
+      5.15
+     ],
+     [
+      1.2000000000000002,
+      5.15
+     ],
+     [
+      1.2000000000000002,
+      5.65
+     ],
+     [
+      2.4,
+      5.65
+     ],
+     [
+      2.4,
+      5.15
+     ],
+     [
+      4.4,
+      5.15
+     ],
+     [
+      4.4,
+      5.65
+     ],
+     [
+      5.6,
+      5.65
+     ],
+     [
+      5.6,
+      5.15
+     ],
+     [
+      38.0,
+      5.15
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     38.0,
+     5.15
+    ],
+    "end": [
+     50.65,
+     2.1771016830467715
+    ],
+    "through": [
+     44.325,
+     4.436718386258779
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      50.65,
+      2.1771016830467715
+     ],
+     [
+      50.65,
+      0
+     ],
+     [
+      52.0,
+      0
+     ],
+     [
+      52.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     52.0,
+     3.0
+    ],
+    "end": [
+     38.0,
+     6.5
+    ],
+    "through": [
+     45.0,
+     5.664745373252035
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      38.0,
+      6.5
+     ],
+     [
+      0.5,
+      6.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "Cap"
+   }
+  }
+ ]
+}
