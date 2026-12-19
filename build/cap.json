@@ -12,80 +12,76 @@
    "params": {
     "points": [
      [
+      0.8,
+      7.1437885219298
+     ],
+     [
+      0.0,
+      6.3437885219298
+     ],
+     [
+      0.0,
+      5.85
+     ],
+     [
       0.5,
-      6.5
+      5.25
      ],
      [
-      0,
-      6.0
+      1.2000000000000002,
+      5.25
      ],
      [
-      0,
+      1.2000000000000002,
       5.75
      ],
      [
-      0.5,
-      5.15
-     ],
-     [
-      1.2000000000000002,
-      5.15
-     ],
-     [
-      1.2000000000000002,
-      5.65
+      2.4,
+      5.75
      ],
      [
       2.4,
-      5.65
-     ],
-     [
-      2.4,
-      5.15
+      5.25
      ],
      [
       4.4,
-      5.15
+      5.25
      ],
      [
       4.4,
-      5.65
+      5.75
      ],
      [
       5.6,
-      5.65
+      5.75
      ],
      [
       5.6,
-      5.15
+      5.25
      ],
      [
-      29.854069106252883,
-      5.15
+      43.5,
+      5.25
      ],
      [
-      44.65,
-      1.9133901169928185
-     ],
-     [
-      44.65,
+      43.5,
       0
      ],
      [
-      46.0,
+      45.0,
       0
      ],
      [
-      46.0,
-      3.0
+      45.0,
+      6.3437885219298
      ],
      [
-      30.0,
-      6.5
+      44.2,
+      7.1437885219298
      ],
      [
-      0.5,
-      6.5
+      0.8,
+      7.1437885219298
      ]
     ]
    }
@@ -103,6 +99,131 @@
     },
     "angle": 360,
     "body_name": "Cap"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": -1.0,
+    "name": "Oct_Cap"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      2.733809511662427,
+      6.6
+     ],
+     [
+      6.6,
+      2.733809511662427
+     ],
+     [
+      6.6,
+      -2.733809511662427
+     ],
+     [
+      2.733809511662427,
+      -6.6
+     ],
+     [
+      -2.733809511662427,
+      -6.6
+     ],
+     [
+      -6.6,
+      -2.733809511662427
+     ],
+     [
+      -6.6,
+      2.733809511662427
+     ],
+     [
+      -2.733809511662427,
+      6.6
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 47.0,
+    "operation": "intersect",
+    "targets": [
+     "Cap"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 6.8,
+    "name": "PinHole"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     11.0,
+     0
+    ],
+    "diameter": 1.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.9,
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Cap"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 6.6,
+    "name": "PinSk"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     11.0,
+     0
+    ],
+    "diameter": 1.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.7000000000000002,
+    "direction": "negative",
+    "body_name": "Pin"
    }
   }
  ]

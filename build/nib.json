@@ -1,0 +1,303 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_Housing"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -1.5,
+      3.15
+     ],
+     [
+      -1.5,
+      4.5
+     ],
+     [
+      0.0,
+      4.5
+     ],
+     [
+      0.0,
+      3.7
+     ],
+     [
+      8.0,
+      3.7
+     ],
+     [
+      8.0,
+      3.15
+     ],
+     [
+      -1.5,
+      3.15
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "Housing"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_Feed"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      13.0,
+      0
+     ],
+     [
+      13.0,
+      1.6
+     ],
+     [
+      8.5,
+      1.6
+     ],
+     [
+      8.5,
+      2.9
+     ],
+     [
+      -8.0,
+      2.9
+     ],
+     [
+      -17.5,
+      1.0
+     ],
+     [
+      -17.5,
+      0
+     ],
+     [
+      13.0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "Feed"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_NibTube"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -19.5,
+      2.9
+     ],
+     [
+      6.0,
+      2.9
+     ],
+     [
+      6.0,
+      3.15
+     ],
+     [
+      -19.5,
+      3.15
+     ],
+     [
+      -19.5,
+      2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "NibTube"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "NibPlanform"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      6,
+      3.3
+     ],
+     [
+      -6,
+      3.3
+     ],
+     [
+      -19.5,
+      0.5
+     ],
+     [
+      -19.5,
+      -0.5
+     ],
+     [
+      -6,
+      -3.3
+     ],
+     [
+      6,
+      -3.3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "start_offset": -1,
+    "operation": "intersect",
+    "targets": [
+     "NibTube"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "NibSlit"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -19.6,
+      0.06
+     ],
+     [
+      -10.0,
+      0.06
+     ],
+     [
+      -10.0,
+      -0.06
+     ],
+     [
+      -19.6,
+      -0.06
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "start_offset": -1,
+    "operation": "cut",
+    "targets": [
+     "NibTube"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "NibHole"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -9.5,
+     0
+    ],
+    "diameter": 1.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "start_offset": -1,
+    "operation": "cut",
+    "targets": [
+     "NibTube"
+    ]
+   }
+  }
+ ]
+}
