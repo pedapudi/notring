@@ -18,6 +18,7 @@ def make(partfn, sign, off, name):
 def build(posted):
     p=P; steps=[]
     steps += make(gen.section, 1, 0, "Section")
+    steps += gen.nib_unit()
     bar_off = p['stub_L']+p['collar_L']
     steps += make(gen.barrel, 1, bar_off, "Barrel")
     if posted: steps += make(gen.cap, 1, bar_off+p['bar_L'], "Cap")

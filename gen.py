@@ -19,7 +19,7 @@ P = dict(
     ten_major=10.5, ten_neck=9.6, ring_w=1.4,
     bar_L=70.0, bar_land=10.9, bar_minor=9.7, conv_bore=8.4,
     tail_L=12.0,
-    cap_L=52.0, ogive_x=38.0, nose_r=3.0,
+    cap_L=46.0, cone_x=30.0, nose_r=3.0,
 )
 P['cap_wall'] = (P['D']-P['cap_bore'])/2
 
@@ -40,26 +40,18 @@ def profile(segs, name):
     return out
 
 def cap():
+    """All-straight profile: cylinder, conical nose, flat tip. Inner cavity is the nose offset by cap_wall."""
     p = P; R0 = p['D']/2; rb = p['cap_bore']/2; rg = p['gl_d']/2
-    L = p['cap_L']; xo = p['ogive_x']; rn = p['nose_r']; w = p['cap_wall']
-    Ro = ((L-xo)**2 + (R0-rn)**2) / (2*(R0-rn))   # tangent ogive radius
-    cy = R0 - Ro
-    def oy(x, R): return cy + math.sqrt(R*R-(x-xo)**2)
-    Ri = Ro - w; xi_end = L - w
-    ri_end = oy(xi_end, Ri)
-    mid = lambda a, b: (a+b)/2
-    xm_o = mid(xo, L); xm_i = mid(xo, xi_end)
+    L = p['cap_L']; xo = p['cone_x']; rn = p['nose_r']; w = p['cap_wall']
+    sl = (rn-R0)/(L-xo); c = math.sqrt(1+sl*sl)
+    xb = xo + (rb + w*c - R0)/sl            # inner cone meets the bore
+    xi_end = L - w
+    ri_end = R0 + sl*(xi_end-xo) - w*c
     gA, gB, gw = p['glA'], p['glB'], p['gl_w']/2
-    pts_in = [(0.5,6.55-0.0)]
-    segs = [
-     ('L', [(0.5,R0),(0,R0-0.5),(0,rb+0.6),(0.5,rb),(gA-gw,rb),(gA-gw,rg),(gA+gw,rg),(gA+gw,rb),
-            (gB-gw,rb),(gB-gw,rg),(gB+gw,rg),(gB+gw,rb),(xo,rb)]),
-     ('A', (xo,rb),(xi_end,ri_end),(xm_i,oy(xm_i,Ri))),
-     ('L', [(xi_end,ri_end),(xi_end,0),(L,0),(L,rn)]),
-     ('A', (L,rn),(xo,R0),(xm_o,oy(xm_o,Ro))),
-     ('L', [(xo,R0),(0.5,R0)]),
-    ]
-    return profile(segs, "Cap"), dict(Ro=Ro, ri_end=ri_end)
+    segs = [('L', [(0.5,R0),(0,R0-0.5),(0,rb+0.6),(0.5,rb),(gA-gw,rb),(gA-gw,rg),(gA+gw,rg),(gA+gw,rb),
+            (gB-gw,rb),(gB-gw,rg),(gB+gw,rg),(gB+gw,rb),(xb,rb),(xi_end,ri_end),
+            (xi_end,0),(L,0),(L,rn),(xo,R0),(0.5,R0)])]
+    return profile(segs, "Cap"), dict(slope=sl, xb=xb, ri_end=ri_end)
 
 def section():
     p = P; rs = p['stub_d']/2; rd = p['det_d']/2; R0 = p['D']/2
@@ -86,3 +78,28 @@ def barrel():
 if __name__ == "__main__":
     c, info = cap(); run(c, "cap"); run(section(), "section"); run(barrel(), "barrel")
     print(info)
+
+
+def nib_unit():
+    """Simplified JoWo #6 unit in section-local coords (x=0 at stub tip face, nib points to -x).
+    Housing flange/bore and nib width are ASSUMED; thread M7.4x0.5 is the sourced value."""
+    st = []
+    def revolve_poly(pts, name):
+        st.extend(profile([('L', pts + [pts[0]])], name))
+    revolve_poly([(-1.5,3.15),(-1.5,4.5),(0,4.5),(0,3.7),(8,3.7),(8,3.15)], "Housing")
+    revolve_poly([(13,0),(13,1.6),(8.5,1.6),(8.5,2.9),(-8,2.9),(-17.5,1.0),(-17.5,0)], "Feed")
+    revolve_poly([(-19.5,2.9),(6,2.9),(6,3.15),(-19.5,3.15)], "NibTube")
+    # planform (straight lines) intersected with the tube, upper ~220 deg only
+    st += [{"command":"sketch.create","params":{"plane":"XY","name":"NibPlanform"}},
+           {"command":"sketch.line","params":{"points":[[6,3.3],[-6,3.3],[-19.5,0.5],[-19.5,-0.5],[-6,-3.3],[6,-3.3]],"closed":True}},
+           {"command":"sketch.finish","params":{}},
+           {"command":"solid.extrude","params":{"distance":5,"start_offset":-1,"operation":"intersect","targets":["NibTube"]}},
+           {"command":"sketch.create","params":{"plane":"XY","name":"NibSlit"}},
+           {"command":"sketch.line","params":{"points":[[-19.6,0.06],[-10.0,0.06],[-10.0,-0.06],[-19.6,-0.06]],"closed":True}},
+           {"command":"sketch.finish","params":{}},
+           {"command":"solid.extrude","params":{"distance":5,"start_offset":-1,"operation":"cut","targets":["NibTube"]}},
+           {"command":"sketch.create","params":{"plane":"XY","name":"NibHole"}},
+           {"command":"sketch.circle.center","params":{"center":[-9.5,0],"diameter":1.0}},
+           {"command":"sketch.finish","params":{}},
+           {"command":"solid.extrude","params":{"distance":5,"start_offset":-1,"operation":"cut","targets":["NibTube"]}}]
+    return st
