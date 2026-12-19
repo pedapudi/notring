@@ -11,7 +11,8 @@ P = dict(
     corner=0.45,        # prism corner break: distance cut back along each edge (0 = sharp)
     N=6,                # sides of the body prism (6 = hexagon, 8 = octagon)
     AF=12.7,            # across-flats (body)
-    ch=1.3,             # end chamfer on the turned envelope (cuts the corners, Kaweco-style)
+    ch_end=1.3,         # chamfer on the closed ends (cap tip)
+    ch_seam=1.0,        # chamfer at every joint (cap mouth, collar, barrel shoulder): thin, even reveal
     stub_d=9.8,         # sealing stub OD (section nose, barrel tail)
     det_d=9.4,          # detent groove bottom dia
     det_s=5.0,          # detent centre, from cap-mouth seat plane
@@ -24,11 +25,10 @@ P = dict(
     sec_bore=7.7, hs_depth=8.0,
     stub_L=22.0, collar_L=5.0, tenon_L=11.0,
     ten_major=10.5, ten_neck=9.6, ring_w=1.4,
-    bar_L=72.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
-    tail_L=7.0,
-    cap_L=45.0, cap_end=1.5,
+    bar_L=74.0, bar_land=10.9, bar_minor=9.7, conv_bore=9.0,
+    tail_L=6.0,
+    cap_L=47.0, cap_end=1.5,
     key_s=3.4, key_d=1.0,        # cap alignment pin: distance from mouth, diameter
-    hair_x=8.0, hair_w=0.5, hair_r=6.0,   # hairline reveal ring, distance from each closed end
     slot_s=2.6, slot_w=1.3, slot_floor_d=9.3,   # keyway on the stub (floor dia)
 )
 P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon corners)
@@ -37,9 +37,9 @@ P['Rc'] = P['AF']/2/math.cos(math.pi/P['N'])   # turned envelope radius (octagon
 FINISH = {
     "Cap":     dict(color="#30343b", pbr=dict(metallic=0.35, roughness=0.45, dielectric_ior=1.5)),
     "Barrel":  dict(color="#30343b", pbr=dict(metallic=0.35, roughness=0.45, dielectric_ior=1.5)),
-    "Section": dict(color="#dfe3e8", pbr=dict(metallic=0.45, roughness=0.35, dielectric_ior=1.5)),
+    "Section": dict(color="#dfe3e8", pbr=dict(metallic=0.2, roughness=0.35, dielectric_ior=1.5)),
     "Pin":     dict(color="#c3c8ce", pbr=dict(metallic=0.5, roughness=0.3, dielectric_ior=1.5)),
-    "NibTube": dict(color="#e7e9ec", pbr=dict(metallic=0.5, roughness=0.25, dielectric_ior=1.5)),
+    "NibTube": dict(color="#e9ebee", pbr=dict(metallic=0.15, roughness=0.25, dielectric_ior=1.5)),
     "Feed":    dict(color="#141518", pbr=dict(metallic=0.0, roughness=0.55, dielectric_ior=1.5)),
     "Housing": dict(color="#2b2d32", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
 }
@@ -79,81 +79,90 @@ def octagon(name, x0, x1):
             {"command": "solid.extrude", "params": {"distance": hi-lo, "operation": "intersect", "targets": [name]}}]
 
 def top_cut(name, tag, x0, x1, width, z_floor, targets):
-    """Axial slot in the +Z side, floor at z_floor, from local x0..x1."""
+    """Axial keyway on the underside (-Z) flat, floor at z=-z_floor, from local x0..x1."""
     a, b = sorted((tx(x0), tx(x1)))
     w = width/2
-    return [{"command": "sketch.create", "params": {"plane": "XY", "offset": 8.0, "name": f"{tag}_{name}"}},
+    return [{"command": "sketch.create", "params": {"plane": "XY", "offset": -8.0, "name": f"{tag}_{name}"}},
             {"command": "sketch.line", "params": {"points": [[a, w], [b, w], [b, -w], [a, -w]], "closed": True}},
             {"command": "sketch.finish", "params": {}},
-            {"command": "solid.extrude", "params": {"distance": 8.0 - z_floor, "direction": "negative", "operation": "cut", "targets": targets}}]
+            {"command": "solid.extrude", "params": {"distance": 8.0 - z_floor, "direction": "positive", "operation": "cut", "targets": targets}}]
 
 def cap():
-    p = P; Rc = p['Rc']; ch = p['ch']; rb = p['cap_bore']/2; rg = p['gl_d']/2
+    p = P; Rc = p['Rc']; cs = p['ch_seam']; ce = p['ch_end']; rb = p['cap_bore']/2; rg = p['gl_d']/2
     L = p['cap_L']; xe = L - p['cap_end']
     gA, gB, gw = p['glA'], p['glB'], p['gl_w']/2
-    pts = [(ch, Rc), (0, Rc-ch), (0, rb+0.6), (0.5, rb), (gA-gw, rb), (gA-gw, rg), (gA+gw, rg), (gA+gw, rb),
-           (gB-gw, rb), (gB-gw, rg), (gB+gw, rg), (gB+gw, rb), (xe, rb), (xe, 0), (L, 0), (L, Rc-ch), (L-ch, Rc),
-           (L-p['hair_x']+p['hair_w'], Rc), (L-p['hair_x']+p['hair_w'], p['hair_r']), (L-p['hair_x'], p['hair_r']), (L-p['hair_x'], Rc)]
+    pts = [(cs, Rc), (0, Rc-cs), (0, rb+0.6), (0.5, rb), (gA-gw, rb), (gA-gw, rg), (gA+gw, rg), (gA+gw, rb),
+           (gB-gw, rb), (gB-gw, rg), (gB+gw, rg), (gB+gw, rb), (xe, rb), (xe, 0), (L, 0), (L, Rc-ce), (L-ce, Rc)]
     st = revolve(pts, "Cap") + octagon("Cap", -1, L+1)
-    # alignment pin: dowel pressed into a radial hole in the +Z flat; its tip rides in the stub keyway
-    zf = p['AF']/2; kx = p['key_s']; r = p['key_d']/2
-    st += [{"command": "sketch.create", "params": {"plane": "XY", "offset": zf+0.2, "name": "PinHole"}},
+    # alignment pin on the underside flat: dowel pressed into a radial hole, rides in the stub keyway
+    zf = p['AF']/2; kx = p['key_s']
+    st += [{"command": "sketch.create", "params": {"plane": "XY", "offset": -(zf+0.2), "name": "PinHole"}},
            {"command": "sketch.circle.center", "params": {"center": [tx(kx), 0], "diameter": p['key_d']}},
            {"command": "sketch.finish", "params": {}},
-           {"command": "solid.extrude", "params": {"distance": 1.9, "direction": "negative", "operation": "cut", "targets": ["Cap"]}},
-           {"command": "sketch.create", "params": {"plane": "XY", "offset": zf, "name": "PinSk"}},
+           {"command": "solid.extrude", "params": {"distance": 1.9, "direction": "positive", "operation": "cut", "targets": ["Cap"]}},
+           {"command": "sketch.create", "params": {"plane": "XY", "offset": -zf, "name": "PinSk"}},
            {"command": "sketch.circle.center", "params": {"center": [tx(kx), 0], "diameter": p['key_d']}},
            {"command": "sketch.finish", "params": {}},
-           {"command": "solid.extrude", "params": {"distance": zf - (p['slot_floor_d']/2 + 0.1), "direction": "negative", "body_name": "Pin"}}]
+           {"command": "solid.extrude", "params": {"distance": zf - (p['slot_floor_d']/2 + 0.1), "direction": "positive", "body_name": "Pin"}}]
     return st + paint(["Cap", "Pin"])
 
 def section():
-    p = P; rs = p['stub_d']/2; rd = p['det_d']/2; Rc = p['Rc']; ch = p['ch']
+    p = P; rs = p['stub_d']/2; rd = p['det_d']/2; Rc = p['Rc']; ch = p['ch_seam']
     Ls, Lc, Lt = p['stub_L'], p['collar_L'], p['tenon_L']
     xd = Ls - p['det_s']; hw = p['det_w']/2
     rb = p['sec_bore']/2; rm = p['hs_minor']/2
     xc = Ls+Lc; xe = xc+Lt
     rt = p['ten_major']/2; rn = p['ten_neck']/2
     pts = [(0, rm+0.3), (0, rs-0.4), (0.4, rs), (xd-hw-0.3, rs), (xd-hw, rd), (xd+hw, rd), (xd+hw+0.3, rs), (Ls, rs),
-           (Ls, Rc-ch), (Ls+ch, Rc), (xc, Rc), (xc, rn), (xc+p['ring_w'], rn), (xc+p['ring_w'], rt), (xe-0.5, rt), (xe, rt-0.5),
+           (Ls, Rc-ch), (Ls+ch, Rc), (xc-ch, Rc), (xc, Rc-ch), (xc, rn), (xc+p['ring_w'], rn), (xc+p['ring_w'], rt), (xe-0.5, rt), (xe, rt-0.5),
            (xe, rb), (p['hs_depth'], rb), (p['hs_depth'], rm), (0.3, rm)]
     st = revolve(pts, "Section") + octagon("Section", -1, xe+1)
     st += top_cut("Section", "Key", -0.1, Ls - p['slot_s'], p['slot_w'], p['slot_floor_d']/2, ["Section"])
     return st + paint(["Section"])
 
 def barrel():
-    p = P; Rc = p['Rc']; ch = p['ch']; rs = p['stub_d']/2; rd = p['det_d']/2
-    L = p['bar_L']; Lt = p['tail_L']; hw = p['det_w']/2
-    xd = L + p['det_s']; xt = L + Lt
+    p = P; Rc = p['Rc']; cs = p['ch_seam']; rs = p['stub_d']/2
+    L = p['bar_L']; Lt = p['tail_L']; xt = L + Lt
     rl = p['bar_land']/2; rm = p['bar_minor']/2; rc = p['conv_bore']/2
     xl = 2.2; xth = p['tenon_L'] + 0.6; xend = L - 4.0
-    pts = [(0, Rc), (L-p['hair_x'], Rc), (L-p['hair_x'], p['hair_r']), (L-p['hair_x']+p['hair_w'], p['hair_r']), (L-p['hair_x']+p['hair_w'], Rc), (L-ch, Rc), (L, Rc-ch), (L, rs), (xd-hw-0.3, rs), (xd-hw, rd), (xd+hw, rd), (xd+hw+0.3, rs), (xt-0.8, rs), (xt, rs-0.8),
-           (xt, 0), (xend, 0), (xend, rc), (xth, rc), (xth, rm), (xl, rm), (xl, rl), (0.4, rl), (0, rl+0.4)]
-    pts = [(ch, Rc)] + pts[1:] + [(0, Rc-ch)] if False else pts
-    pts[0] = (ch, Rc); pts.append((0, Rc-ch))
+    pts = [(cs, Rc), (L-cs, Rc), (L, Rc-cs), (L, rs), (xt-0.6, rs), (xt, rs-0.6),
+           (xt, 0), (xend, 0), (xend, rc), (xth, rc), (xth, rm), (xl, rm), (xl, rl), (0.4, rl), (0, rl+0.4), (0, Rc-cs)]
     st = revolve(pts, "Barrel") + octagon("Barrel", -1, xt+1)
     st += top_cut("Barrel", "Key", L + p['slot_s'], xt + 0.1, p['slot_w'], p['slot_floor_d']/2, ["Barrel"])
     return st + paint(["Barrel"])
 
 def nib_unit():
-    """Simplified JoWo #6 unit in section-local coords (x=0 at stub tip face, nib points to -x).
-    Housing flange/bore and nib width are ASSUMED; thread M7.4x0.5 is the sourced value."""
+    """JoWo #6 nib unit in section-local coords (x=0 at stub tip face, nib points to -x).
+    Sourced: housing thread M7.4x0.5, ~35 mm unit, size-6 = ~6 mm nib+feed, ~8.5 mm nib shoulder arc.
+    Assumed: housing flange, nib wrap angle (~156 deg), planform, feed fin pitch."""
     st = []
-    st += revolve([(-1.5, 3.15), (-1.5, 4.5), (0, 4.5), (0, 3.7), (8, 3.7), (8, 3.15)], "Housing")
-    st += revolve([(13, 0), (13, 1.6), (8.5, 1.6), (8.5, 2.9), (-8, 2.9), (-17.5, 1.0), (-17.5, 0)], "Feed")
-    st += revolve([(-19.5, 2.9), (6, 2.9), (6, 3.15), (-19.5, 3.15)], "NibTube")
+    rF, tN = 2.75, 0.25                       # feed radius, nib sheet thickness  (nib+feed = 6.0 dia)
+    tip = -21.0
+    st += revolve([(-1.2, 3.05), (-1.2, 4.5), (0, 4.5), (0, 3.7), (8, 3.7), (8, 3.05)], "Housing")
+    st += revolve([(13.5, 0), (13.5, 1.6), (8.5, 1.6), (8.5, rF), (-4, rF), (-18.5, 1.3), (-19.5, 1.0), (-19.5, 0)], "Feed")
+    # feed comb: slots under the exposed part
+    for k in range(11):
+        xs = -2.0 - 1.0*k
+        st += [{"command": "sketch.create", "params": {"plane": "XY", "offset": -1.5, "name": f"Fin{k}"}},
+               {"command": "sketch.line", "params": {"points": [[xs+0.25, 4], [xs-0.25, 4], [xs-0.25, -4], [xs+0.25, -4]], "closed": True}},
+               {"command": "sketch.finish", "params": {}},
+               {"command": "solid.extrude", "params": {"distance": 3, "direction": "negative", "operation": "cut", "targets": ["Feed"]}}]
+    st += revolve([(tip, rF), (6, rF), (6, rF+tN), (tip, rF+tN)], "NibTube")
+    pf = [[6, 3.4], [-5.5, 3.4], [-7.5, 3.0], [-9.5, 2.5], [-12, 1.85], [-15.5, 1.2], [-19, 0.7], [tip, 0.45],
+          [tip, -0.45], [-19, -0.7], [-15.5, -1.2], [-12, -1.85], [-9.5, -2.5], [-7.5, -3.0], [-5.5, -3.4], [6, -3.4]]
+    zc = (rF+tN)*math.cos(math.radians(78))   # keep the upper ~156 deg of the wrap
     st += [{"command": "sketch.create", "params": {"plane": "XY", "name": "NibPlanform"}},
-           {"command": "sketch.line", "params": {"points": [[6, 3.3], [-6, 3.3], [-19.5, 0.5], [-19.5, -0.5], [-6, -3.3], [6, -3.3]], "closed": True}},
+           {"command": "sketch.line", "params": {"points": pf, "closed": True}},
            {"command": "sketch.finish", "params": {}},
-           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": -1, "operation": "intersect", "targets": ["NibTube"]}},
+           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": zc, "operation": "intersect", "targets": ["NibTube"]}},
            {"command": "sketch.create", "params": {"plane": "XY", "name": "NibSlit"}},
-           {"command": "sketch.line", "params": {"points": [[-19.6, 0.06], [-10.0, 0.06], [-10.0, -0.06], [-19.6, -0.06]], "closed": True}},
+           {"command": "sketch.line", "params": {"points": [[tip-0.1, 0.05], [-12.6, 0.05], [-12.6, -0.05], [tip-0.1, -0.05]], "closed": True}},
            {"command": "sketch.finish", "params": {}},
-           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": -1, "operation": "cut", "targets": ["NibTube"]}},
+           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": 0, "operation": "cut", "targets": ["NibTube"]}},
            {"command": "sketch.create", "params": {"plane": "XY", "name": "NibHole"}},
-           {"command": "sketch.circle.center", "params": {"center": [-9.5, 0], "diameter": 1.0}},
+           {"command": "sketch.circle.center", "params": {"center": [-12.3, 0], "diameter": 0.9}},
            {"command": "sketch.finish", "params": {}},
-           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": -1, "operation": "cut", "targets": ["NibTube"]}}]
+           {"command": "solid.extrude", "params": {"distance": 5, "start_offset": 0, "operation": "cut", "targets": ["NibTube"]}}]
     return st + paint(["Housing", "Feed", "NibTube"])
 
 if __name__ == "__main__":

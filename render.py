@@ -3,7 +3,11 @@ import json, sys, subprocess, os, gen, asm
 SC = os.path.expanduser("~/git/solidcraft/target/release/solidcraft-cli")
 def shot(posted, yaw, pitch, name, dist=240, fov=0.35, w=1800, h=700):
     steps = asm.build(posted)
-    xc = (-19.5 + (144 if posted else 111-0)) / 2 if posted else (-23 + 106) / 2
+    p = gen.P; bo = p['stub_L']+p['collar_L']
+    lo = -21.0
+    hi = bo+p['bar_L']+p['cap_L'] if posted else bo+p['bar_L']+p['tail_L']
+    if not posted: lo = min(lo, p['stub_L']-p['cap_L'])
+    xc = (lo+hi)/2
     steps.append({"command": "render.camera.set", "params": {"camera": {"target": [xc, 0, 0], "yaw": yaw, "pitch": pitch, "distance": dist, "fov": fov}}})
     os.makedirs("scratch", exist_ok=True)
     json.dump({"commands": steps}, open("scratch/r.json", "w"))

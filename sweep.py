@@ -12,7 +12,7 @@ for L in map(float, sys.argv[1:]):
     b = {x['name']:(x['volume_mm3']/1000*dens[x['name']], x['center_of_mass'][0], x['bbox']['min'][0], x['bbox']['max'][0]) for x in d['bodies']}
     conv_end = 13+75
     b['Conv'] = (3.1, 13+37.5, 0, 0)
-    tip = -19.5
+    tip = -21.0
     def st(ex):
         bb = {k:v for k,v in b.items() if k not in ex}
         m = sum(v[0] for v in bb.values()); return m, sum(v[0]*v[1] for v in bb.values())/m - tip

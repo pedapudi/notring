@@ -12,12 +12,12 @@
    "params": {
     "points": [
      [
-      1.3,
+      1.0,
       7.332348418708246
      ],
      [
       0.0,
-      6.032348418708247
+      6.332348418708246
      ],
      [
       0.0,
@@ -60,43 +60,27 @@
       5.05
      ],
      [
-      43.5,
+      45.5,
       5.05
      ],
      [
-      43.5,
+      45.5,
       0
      ],
      [
-      45.0,
+      47.0,
       0
      ],
      [
-      45.0,
+      47.0,
       6.032348418708247
      ],
      [
-      43.7,
+      45.7,
       7.332348418708246
      ],
      [
-      37.5,
-      7.332348418708246
-     ],
-     [
-      37.5,
-      6.0
-     ],
-     [
-      37.0,
-      6.0
-     ],
-     [
-      37.0,
-      7.332348418708246
-     ],
-     [
-      1.3,
+      1.0,
       7.332348418708246
      ]
     ]
@@ -188,7 +172,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 47.0,
+    "distance": 49.0,
     "operation": "intersect",
     "targets": [
      "Cap"
@@ -199,7 +183,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 6.55,
+    "offset": -6.55,
     "name": "PinHole"
    }
   },
@@ -221,7 +205,7 @@
    "command": "solid.extrude",
    "params": {
     "distance": 1.9,
-    "direction": "negative",
+    "direction": "positive",
     "operation": "cut",
     "targets": [
      "Cap"
@@ -232,7 +216,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 6.35,
+    "offset": -6.35,
     "name": "PinSk"
    }
   },
@@ -254,7 +238,7 @@
    "command": "solid.extrude",
    "params": {
     "distance": 1.5999999999999996,
-    "direction": "negative",
+    "direction": "positive",
     "body_name": "Pin"
    }
   },
