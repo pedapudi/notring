@@ -29,9 +29,11 @@ def bodies(path):
                 v, _, n = q.split("/"); ix.append(cur[0].setdefault((int(v), int(n)), len(cur[0])))
             cur[1].extend((ix[0], ix[i], ix[i+1]) for i in range(1, len(ix)-1))
     return {k: ([V[v-1] + N[n-1] for v, n in vs], fs) for k, (vs, fs) in out.items()}
-# what each body is made of on the page: `clip` follows the clip colour, `mark` its opposite
-ROLE = dict(Collar="clip", Clip="clip", Beam="clip", Blade="clip", Bracket="clip", ClipFill="mark", ClipLaser="mark", ClipRed="red", Ticks="mark", Num="mark", Lever="red", Red="red", Screw="brass", Pin="steel", Spring="steel", Roll="steel", Loop="steel", Wire="steel", Tang="steel")
-def role(b): return next(v for k, v in sorted(ROLE.items(), key=lambda q: -len(q[0])) if b.startswith(k))
+# what each body is made of on the page: `clip` follows the clip colour, `mark` its opposite. `fine` is a mark too small for the little pictures
+ROLE = dict(Collar="clip", Clip="clip", Beam="clip", Blade="clip", Bracket="clip", ClipFill="mark", ClipLaser="fine", ClipRed="red", Ticks="mark", Num="fine", Lever="red", Red="red", Screw="brass", Pin="steel", Spring="steel", Roll="steel", Loop="steel", Wire="steel", Tang="steel")
+def role(b):
+    if b.startswith("Ticks") and int(b[5:]) % 5: return "fine"
+    return next(v for k, v in sorted(ROLE.items(), key=lambda q: -len(q[0])) if b.startswith(k))
 
 # where each point (axial, height) goes when the tip is lifted by LIFT. The shapes are those of bending beams: each short piece turns by moment x length / stiffness.
 LIFT = 3.0; FL, CO = ideas.FL, ideas.CO

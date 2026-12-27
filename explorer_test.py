@@ -23,7 +23,7 @@ async def taps(b):
             if await tap(bx["x"] + bx["width"]*i/100, y) == "Nib unit": rows.append(y)
     for x in range(900, 1000, 2):                                          # the O-ring is thinner than that grid: go along the tail, level with the nib
         if "O-ring" not in got and rows: await tap(x, sum(rows)/len(rows))
-    missing = {"Grip section", "Barrel", "Cap", "Knob", "Nib unit", "Converter", "O-ring", "Tongue"} - got
+    missing = {"Grip section", "Barrel", "Cap", "Knob", "Nib unit", "Converter", "O-ring", "Collar"} - got
     await p.reload(); await p.wait_for_selector("#wait", state="detached")
     kept = await p.get_attribute("#pose-apart", "aria-pressed") == "true"
     return p.errs + [f"cannot tap {m}" for m in missing] + ([] if kept else ["choice lost on reload"])
@@ -31,7 +31,7 @@ async def taps(b):
 async def sequence(b):
     """Poses changed while the last move is still running, then every clip, cut open and lifted."""
     p = await page(b, 1280)
-    for a in ["pose-posted", "pose-capped", "pose-apart", "pose-open", "pose-posted", "cut-on", "body-black", "tip-lifted"]: await p.click("#" + a); await p.wait_for_timeout(300)
+    for a in ["pose-posted", "pose-capped", "pose-apart", "pose-open", "pose-posted", "cut-on", "clip-peg", "tip-lifted"]: await p.click("#" + a); await p.wait_for_timeout(300)
     for c in await p.evaluate("[...document.querySelectorAll('#wall button')].map(b=>b.id)"):
         await p.click("#" + c)
         if c == "clip-collar" and await p.is_enabled("#tip-lifted"): p.errs.append("the collar cannot be lifted")

@@ -6,7 +6,7 @@ import json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import gen, asm, clips, clip_ideas
 SC = os.path.expanduser("~/git/solidcraft/target/release/solidcraft-cli")
-PEN = {"Section", "Housing", "Barrel", "Nib", "Feed", "RingF", "RingT", "Cap", "Knob", "Converter", "RedRing"}
+PEN = {"Section", "Housing", "Barrel", "Nib", "Feed", "RingF", "RingT", "Cap", "Knob", "Converter", "EndRing"}
 # overlaps that are meant: a ring squeezed by the cap bore; the nib resting on its feed, which are reference shapes from photos
 MEANT = [{"RingF", "Cap"}, {"RingT", "Cap"}, {"Nib", "Feed"}]
 SMALL = 0.01                                 # mm3; meshing threads touch, and the kernel reports a few thousandths there

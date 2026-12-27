@@ -60,7 +60,7 @@ P = dict(
     cover_bore=11.2, cover_L=1.4,
     # --- knob
     knob_end=63.7, knob_rel=8.2, knob_rel_end=55.5, knob_hole_end=60.3,   # plain entry over the stub and its thread run-out, then a blind tapped hole, 1.2 deeper than its full thread for the tap
-    knob_kn_blank=10.7, knob_kn_L=6.7, red_L=1.8, red_depth=0.2,
+    knob_kn_blank=10.7, knob_kn_L=6.7, end_L=1.8, end_depth=0.2,
 )
 P['Rc'] = P['AF']/math.sqrt(3)            # corner radius of the hexagon = turned envelope
 
@@ -83,6 +83,7 @@ FINISHES = {   # render only
     "steel":  dict(color="#eceef0", pbr=dict(metallic=0.12, roughness=0.22, dielectric_ior=1.5)),
     "plastic": dict(color="#121315", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
     "white":  dict(color="#f4f4f2", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
+    "blue":   dict(color="#1450c8", pbr=dict(metallic=0.0, roughness=0.45, dielectric_ior=1.5)),
     "red":    dict(color="#c8141c", pbr=dict(metallic=0.0, roughness=0.45, dielectric_ior=1.5)),
 }
 BODY = "silver"
@@ -91,7 +92,7 @@ def paint(names):
     other = "black" if BODY == "silver" else "silver"
     look = lambda n: FINISHES[BODY if n in METAL or n.startswith("Knurl") else other if n == "Clip" else
                               ("white" if other == "black" else "plastic") if n.startswith("Clip") else
-                              "red" if n == "RedRing" else "steel" if n == "Nib" else "plastic"]
+                              "blue" if n == "EndRing" else "steel" if n == "Nib" else "plastic"]
     return [cmd("appearance.assign", bodies=[n], **look(n)) for n in names]
 
 # ---------------------------------------------------------------- helpers
@@ -312,15 +313,15 @@ def collar():
 
 def knob():
     p = P; z0 = p['neck_end'] + p['plate_t']; ze = p['knob_end']; r = p['neck_d']/2; k0 = z0 + 0.5; k1 = k0 + p['knob_kn_L']
-    r0 = k1 + 0.4; r1 = r0 + p['red_L']; rf = r - p['red_depth']; rb = p['m8_minor']/2; rr = p['knob_rel']/2; zr = p['knob_rel_end']; zh = p['knob_hole_end']
+    r0 = k1 + 0.4; r1 = r0 + p['end_L']; rf = r - p['end_depth']; rb = p['m8_minor']/2; rr = p['knob_rel']/2; zr = p['knob_rel_end']; zh = p['knob_hole_end']
     pts = [(z0, rr), (z0, r), (k0, r), (k0, p['knob_kn_blank']/2), (k1, p['knob_kn_blank']/2), (k1, r),
            (r0, r), (r0, rf), (r1, rf), (r1, r), (ze-0.4, r), (ze, r-0.4), (ze, 0), (zh+rb/math.tan(math.radians(59)), 0), (zh, rb), (zr, rb), (zr, rr)]
     return revolve(pts, "Knob") + thread("Knob", "knob", "6H", zr+2, rb, zr, p['stub_end']+0.1-zr) + paint(["Knob"])
 
-def red_ring():
+def end_ring():
     """The enamel in the knob's groove: assemblies only, so knob.step holds one solid."""
     p = P; r = p['neck_d']/2; r0 = p['neck_end'] + p['plate_t'] + 0.5 + p['knob_kn_L'] + 0.4
-    return revolve([(r0, r-p['red_depth']), (r0+p['red_L'], r-p['red_depth']), (r0+p['red_L'], r), (r0, r)], "RedRing") + paint(["RedRing"])
+    return revolve([(r0, r-p['end_depth']), (r0+p['end_L'], r-p['end_depth']), (r0+p['end_L'], r), (r0, r)], "EndRing") + paint(["EndRing"])
 
 # Side view from two photos of different units, FPnibs' and Goulet's, which agree to about 0.15 mm in height; the edges are from Goulet's, the squarer view.
 # The nib lies along the feed: its top runs almost parallel to the axis, and the tip is well above it.

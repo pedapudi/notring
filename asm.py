@@ -23,7 +23,7 @@ def build(posted, threads=False):
     """threads: cut the real helices (slower); the renders do not show them, so they leave them plain."""
     gen.MODEL_THREADS = threads; S = P['sec_L']; rings = [gen.oring("RingF", S - P['or_z']), gen.oring("RingT", S + P['bar_L'] + P['or_z'])]
     st = placed(gen.section, 1, 0.0) + placed(gen.nib_unit, 1, 0.0) + gen.converter() + placed(gen.barrel, 1, S) + rings[0] + rings[1]
-    for fn in (gen.cap, *CLIP, gen.knob, gen.red_ring):
+    for fn in (gen.cap, *CLIP, gen.knob, gen.end_ring):
         st += placed(fn, *cap_place(posted))
     gen.MODEL_THREADS = False
     if threads: st += [gen.cmd("solid.move", bodies=[b], axis=[1, 0, 0], origin=[0, 0, 0], angle=f"{(a[posted] if b == 'Knob' else a) % 360} deg", translate=[0, 0, 0])

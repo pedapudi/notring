@@ -28,8 +28,7 @@ What makes it recognisable, and how each feature is used here:
 - **Black O-ring on the tail** that holds the posted cap. Copied, and the same ring now also holds the cap when closed.
 - **Flat, straight clip** wrapped round the cap neck. Not copied: the first clip is a ruler (see Scale truss clip).
   The band is kept as a turned ring, for looks only.
-- **Red ring under the end cap.** Copied as an enamel-filled groove. "Rotring" means "red ring" and it is that company's mark:
-  fine on a personal pen, but change the colour on anything sold.
+- **Ring under the end cap.** Copied as an enamel-filled groove, but in blue. "Rotring" means "red ring" and a red one is that company's mark.
 - **Left out:** the logo, and the nib-size window with its rotating sleeve, which needs two more parts.
 
 Why this pen is 2 mm thicker: the section-to-barrel joint sets the size, not the nib, so a slimmer nib unit alone changes nothing.
@@ -237,7 +236,7 @@ that keys the clips. It is 12.7 across, like the cap's band, and inside the hexa
   Forming can push a thin wall out of round, so the drawings ask for cut. The grip has 1.3 of wall before knurling and 0.9 under it.
 - Clip: 7075, "bead blasting + anodising", +/-0.10. The site has no slot for a drawing at that setting when there are no threads, so copy the
   toleranced dimensions of `clip.pdf` into the remark (500 characters at most). For the millimetre lines also select laser marking and attach `clip_laser.dxf`.
-- The red groove is filled by hand with enamel after anodising.
+- The ring groove is filled by hand with enamel after anodising.
 
 ## Cost
 
@@ -311,6 +310,9 @@ It borrows from four people, each for one job:
 The measurements are drawn as on a drafting board, since the 600 came from a maker of drafting instruments. The pen lies on a squared sheet (5 mm) with its centre line, its length and its
 end view, which turn with it. Below, the capped pen carries the outline of the 600 as a red phantom line, set out from the sizes in the table at the top of these notes, with the two joints between
 cap and barrel lined up. The round ends of the 600 are drawn at 0.84 of its width, as measured on its tail. Section marks A to D lead to the cross-sections. Figures are drawn in single strokes (`GLYPH`), like template lettering.
+
+The table shows each clip from the side and from above, because a ruler or a truss cannot be seen from the side. Printed marks share their clip's outline: outlined one by one, they vanish.
+The panels leave out the millimetres, which are finer than a pixel at that size. The page shows only the silver pen: the black contours are lost on a black one.
 
 The page is always on white paper, because the black contours disappear on a dark one. The buttons are pictures built from a few shared pieces of the pen, with names for screen readers and on hover.
 The O of the wordmark is the pen seen from its end.

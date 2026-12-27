@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>nOtring fountain pen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Cpath d='M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z' fill='%23e3241b'/%3E%3Ccircle r='4.6' fill='%23fff'/%3E%3Ccircle r='3.4' fill='%23111'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Cpath d='M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z' fill='%23111'/%3E%3Ccircle r='4.75' fill='%231463d8'/%3E%3Ccircle r='2.35' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="description" content="A hexagonal machined-aluminium fountain pen in 3D, with twelve clips to choose from.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
@@ -60,9 +60,9 @@ h1 svg,h2 svg{height:.86em;margin:0 .045em 0 .06em;vertical-align:-.085em}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}.more p{font-size:17px;line-height:1.25;margin-top:8px}.more b{font:700 15px Archivo,Arial,sans-serif;display:block}
 
 /* one row per clip, all to one scale */
-.row{display:grid;grid-template-columns:minmax(150px,250px) 116px repeat(2,minmax(0,1fr));gap:0 22px;align-items:center;width:100%;min-height:58px;text-align:start;font:inherit}
+.row{display:grid;grid-template-columns:minmax(300px,500px) 116px repeat(2,minmax(0,1fr));gap:0 22px;align-items:center;width:100%;min-height:58px;text-align:start;font:inherit}
 button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration:underline;text-underline-offset:4px}
-.row img{width:100%;display:block}
+.pic{display:flex;gap:20px;align-items:center}.pic>*{flex:1;min-width:0}.row img{width:100%;display:block}
 .nm{font:700 16px/1.15 Archivo,Arial,sans-serif}.nm small{display:block;font:400 15px "EB Garamond",Georgia,serif;color:var(--dim)}
 .pt{position:relative;height:30px;margin-inline-end:var(--pad)}
 .pt i{position:absolute;top:8px;width:14px;height:14px;margin-inline-start:-7px;background:var(--c);border:2px solid var(--ink)}
@@ -83,7 +83,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
  .stage{height:min(52vh,470px)}#say{position:static;max-width:none;border-width:3px 0;padding:10px 16px 12px;min-height:116px}
  .wall+.wall{grid-template-columns:repeat(4,1fr)}
  .rings{grid-template-columns:minmax(0,1fr)}
- .row{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);padding-block:12px}.row .pic{grid-column:1/3}.key .nm{display:none}.key .nm+span{grid-column:1}.block{grid-template-columns:1fr 1fr}.block h2,.block a{grid-column:1/-1}
+ .row{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);padding-block:12px}.row .pic{grid-column:1/3;display:block}.key svg+svg{display:none!important}.key .nm{display:none}.key .nm+span{grid-column:1}.block{grid-template-columns:1fr 1fr}.block h2,.block a{grid-column:1/-1}
 }
 @media(max-width:560px){
  body{font-size:18px}.bar{gap:0 10px;padding:6px 8px;justify-content:space-between}.seg button{height:50px;padding:0 6px}.seg svg{height:28px}#pose,#view{flex:1 0 100%;justify-content:space-between}
@@ -97,7 +97,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 <section aria-label="The pen in 3D">
  <div class="scene"><div class="stage" id="stage">
   <canvas id="gl" tabindex="0" aria-label="The pen in 3D. Arrow keys turn it."></canvas>
-  <div class="top"><h1 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="#e3241b" stroke-width="2.4"/></svg>tring</h1></div>
+  <div class="top"><h1 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="#1463d8" stroke-width="2.4"/></svg>tring</h1></div>
   <svg id="snap" viewBox="-105 -105 210 210" aria-hidden="true"><polygon id="star" fill="#ffce00" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text text-anchor="middle" y="21" fill="#e3241b" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">SNAP!</text></svg>
   <p id="wait" role="status">Drawing the pen</p>
  </div>
@@ -108,7 +108,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 
 <section class="band"><div class="in">
  <h2>After the Rotring 600</h2>
- <p class="lead">Rotring began making the 600 fountain pen in 1989 and has not reissued it. nOtring imitates it openly, as flattery: the hexagon, the stepped round ends, the diamond knurling, the cap that snaps on with its flats in line, the black <span style="white-space:nowrap">O-ring</span> on the tail, the red ring at the end. Even the lengths of the hexagon are the same, 38 mm on the cap and 61 mm on the barrel.</p>
+ <p class="lead">Rotring began making the 600 fountain pen in 1989 and has not reissued it. nOtring imitates it openly, as flattery: the hexagon, the stepped round ends, the diamond knurling, the cap that snaps on with its flats in line, the black <span style="white-space:nowrap">O-ring</span> on the tail. The ring at the end is blue where the 600’s is red. The hexagon even keeps its lengths, 38 mm on the cap and 61 mm on the barrel.</p>
  <svg class="draw" id="d-capped" role="img" aria-label="Capped: nOtring 142.7 mm long and 13 mm across the flats, over the outline of the Rotring 600, 139.7 mm long and about 11 mm across. On both, the hexagon is 38 mm long on the cap and 61 mm on the barrel."></svg>
 </div></section>
 
@@ -125,22 +125,22 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
- <h2>Standard parts, public files</h2>
- <p class="lead">The nib unit is a JoWo #6, sold under many brands, and it screws in. The converter is a Schmidt K5, a standard international one. The drawings, the STEP files and the code that makes them are all public <a href="https://github.com/pedapudi/notring">on GitHub</a>.</p>
+ <h2>Standard parts, open source</h2>
+ <p class="lead">The nib unit is a JoWo #6, sold under many brands, and it screws in. The converter is a Schmidt K5, a standard international one. The pen itself is open source: the drawings, the STEP files and the code that makes them are <a href="https://github.com/pedapudi/notring">on GitHub</a> under the Apache 2.0 licence.</p>
  <svg class="draw" id="d-bought" role="img" aria-label="The JoWo #6 nib unit and the Schmidt K5 converter, on the pen’s centre line"></svg>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
  <h2>Twelve clips, or none</h2>
- <p class="lead">Here nOtring goes its own way. Unscrew the knob and the clip comes off. Another takes its place, or a plain ring for a pen with no clip. Four have shop drawings; eight are still ideas. Grip and opening are calculated.</p>
+ <p class="lead">Here nOtring goes its own way. Unscrew the knob and the clip comes off. Another takes its place, or a plain collar for a pen with no clip. Four have shop drawings; eight are still ideas. Grip and opening are calculated.</p>
  <div id="table"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
- <div class="block"><h2 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="#fff"/><circle r="3.55" fill="none" stroke="#e3241b" stroke-width="2.4"/></svg>tring</h2>
+ <div class="block"><h2 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="#fff"/><circle r="3.55" fill="none" stroke="#1463d8" stroke-width="2.4"/></svg>tring</h2>
   <div><small>After</small><b>Rotring 600</b></div><div><small>Material</small><b>Aluminium</b></div><div><small>Across flats</small><b>13 mm</b></div><div><small>Capped</small><b>142.7 mm</b></div>
   <div><small>Nib</small><b>JoWo #6</b></div><div><small>Converter</small><b>Schmidt K5</b></div><div><small>Weight, open</small><b>About 26 g</b></div>
-  <a href="https://github.com/pedapudi/notring"><b>Drawings, STEP files and code</b></a>
+  <a href="https://github.com/pedapudi/notring"><span><small style="color:#ccc">Open source, Apache 2.0</small><b>Drawings, STEP files, code</b></span></a>
  </div>
 </div></section>
 </main>
@@ -152,11 +152,11 @@ const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion
 
 /* ---------- the options. grip: N on 1 mm of cloth; lift: mm the tip can open; c: the panel's colour */
 const CLIPS=[
+ {id:'collar',name:'Collar',c:'#ffffff',text:'A plain ring in the clip’s place, for a pen that lives in a case or on a desk.'},
  {id:'tongue',name:'Tongue',c:'#ffce00',grip:2.8,lift:4.3,text:'A flat plate hung from a tongue cut out of its own middle. One edge is a ruler, marked every 5 mm. Press the red end and the tip lifts 1.9 mm.'},
  {id:'peg',name:'Peg',c:'#e3241b',grip:3.8,lift:3.6,text:'Works like a clothes peg: press the red end and the tip lifts 2.2 mm. The spring is the thin floor of the square opening.'},
  {id:'fold',name:'Fold',c:'#1463d8',grip:2.8,lift:5.1,text:'One strip, folded back over the knob. Nothing to press; it slides onto the pocket.'},
  {id:'scale',name:'Scale truss',c:'#ff7a1a',grip:4.2,lift:3.9,text:'A truss and a 40 mm ruler in one. The struts meet the ruled edge every 10 mm.'},
- {id:'collar',name:'No clip',c:'#ffffff',text:'A plain ring fills the clip’s place. Unscrew the knob to swap in a clip.'},
  {id:'lever',name:'Lever',idea:1,c:'#f191b8',grip:4.4,lift:3.7,text:'Press the red tail and the tip lifts. Two milled parts, plus a pin and two small springs bought ready-made and fitted by hand.'},
  {id:'flexure',name:'Flexure',idea:1,c:'#6b3fb0',grip:3.9,lift:3.0,text:'The Lever in one piece. A leaf 0.8 mm thick is both hinge and spring.'},
  {id:'roller',name:'Roller',idea:1,c:'#00a5a0',grip:4.3,lift:4.1,text:'Two tiny ball bearings on spring rails roll over the pocket edge.'},
@@ -173,18 +173,18 @@ const PARTS={
  Section:['Grip section','Knurled, 10.45 mm across. Aluminium.'],
  Barrel:['Barrel','81.5 mm long, with a knurled tail that takes the cap. Aluminium.'],
  Cap:['Cap','Keyed by the hexagon and held by an O-ring. Aluminium.'],
- Knob:['Knob','Unscrew it to change the clip. The red ring is enamel, filled in by hand.'],
+ Knob:['Knob','Unscrew it to change the clip. The blue ring is enamel, filled in by hand.'],
  Nib:['Nib unit','JoWo #6, bought. It screws into the grip section.'],
  Converter:['Converter','Schmidt K5, bought. It holds the ink.'],
- Ring:['O-ring','9 × 1 mm, bought. One at each end, so the cap snaps on either way.']};
-const BAR=[['pose','Position',[['capped','Capped'],['open','Open'],['posted','Posted'],['apart','Taken apart']]],['cut','Inside',[['on','Cut open']]],['tip','Clip tip',[['lifted','Lift the clip']]],['body','Pen colour',[['silver','Silver pen'],['black','Black pen']]],['clipc','Clip colour',[['silver','Silver clip'],['black','Black clip']]],['view','View',[['angle','Whole pen'],['side','Side'],['top','Above'],['clip','Clip'],['nib','Nib'],['knob','End']]]];
+ Ring:['O-ring','9 × 1 mm, bought. The front one snaps the cap shut; the one on the tail grips it when posted.']};
+const BAR=[['pose','Position',[['capped','Capped'],['open','Open'],['posted','Posted'],['apart','Taken apart']]],['cut','Inside',[['on','Cut open']]],['tip','Clip tip',[['lifted','Lift the clip']]],['clipc','Clip colour',[['silver','Silver clip'],['black','Black clip']]],['view','View',[['angle','Whole pen'],['side','Side'],['top','Above'],['clip','Clip'],['nib','Nib'],['knob','End']]]];
 const OFF={cut:'off',tip:'shut'};                            // these two are single buttons, on or off
 
 /* ---------- the buttons' pictures, all built from the same few pieces of the pen. x: left end, y: centre line */
-const box=(x,y,w,h,r=.9,f='')=>`<rect x="${x}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"${f&&` fill="${f}"`}/>`,RED='#e3241b';
+const box=(x,y,w,h,r=.9,f='')=>`<rect x="${x}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"${f&&` fill="${f}"`}/>`,RED='#e3241b',BLUE='#1463d8';
 const nib=(x,y)=>`<path d="M${x} ${y}C${x+4} ${y-.5} ${x+5.5} ${y-3.2} ${x+10} ${y-3.2}V${y+3.2}C${x+5.5} ${y+3.2} ${x+4} ${y+.5} ${x} ${y}Z"/>`;
 const body=(x,y,w)=>box(x,y-2.9,w,3.2,.7)+box(x,y+2,w,5,.7);                              // the bare line is an edge of the hexagon
-const grip=(x,y)=>box(x,y,8,6.6),barrel=(x,y)=>body(x,y,22)+box(x+23,y,5,6.6),knob=(x,y)=>box(x,y,1.8,7.4,.6)+box(x+2.5,y,1.8,7.4,.3,RED)+box(x+5,y,2.4,7.4,.6);
+const grip=(x,y)=>box(x,y,8,6.6),barrel=(x,y)=>body(x,y,22)+box(x+23,y,5,6.6),knob=(x,y)=>box(x,y,1.8,7.4,.6)+box(x+2.5,y,1.8,7.4,.3,BLUE)+box(x+5,y,2.4,7.4,.6);
 const arm=(x,y)=>`<path d="M${x+1.1} ${y-8.6}h20.8a1.1 1.1 0 0 1 1.1 1.1v1.4l-1.5 1.5h-1.6l-1.7-1.8H${x+9.8}V${y-3.8}h-2V${y-6.4}h-6.7a1.1 1.1 0 0 1 0-2.2Z"/>`;
 const hood=(x,y)=>box(x+8.1,y,2.2,5.8,.3)+body(x+11,y,16),cap=(x,y)=>knob(x,y)+hood(x,y)+arm(x,y);
 const svg=(w,d,h=32)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${d}</svg>`,line=(d,w=1.8)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -197,19 +197,19 @@ const ICON={
  'pose-open':svg(49,nib(0,6)+grip(10.8,6)+barrel(19.6,6)+cap(11,26.5)),
  'pose-posted':svg(70,nib(0,18)+grip(10.8,18)+body(19.6,18,22)+`<g transform="matrix(-1 0 0 1 69.4 0)">${cap(0,18)}</g>`),
  'pose-apart':svg(56,nib(0,7)+grip(13.5,7)+barrel(25,7)+knob(0,25)+hood(0,25)+arm(31,31.6)),
- 'cut-on':svg(58,box(0,18.5,1.8,11,.6)+box(2.5,18.5,1.8,11,.3,RED)+box(5,18.5,2.4,11,.6)+line('M9.5 11.2H57V25.8H9.5ZM33 11.2V13.4M33 23.6V25.8',1.7)+'<path fill-rule="evenodd" d="M12.5 18.5C17.5 17.7 19 14.2 25.5 14.2V22.8C19 22.8 17.5 19.3 12.5 18.5ZM16 18.1V18.9H20.6A1.3 1.3 0 1 0 20.6 18.1Z"/>'+box(26.6,18.5,4.4,8.6,.5)+box(32,18.5,21,6.4,1)+`<path d="M1 7.2H27A1.1 1.1 0 0 1 28.1 8.3L26.4 9.6H9.8V10.5H7.8V9.4H1A1.1 1.1 0 0 1 1 7.2Z"/>`),
- 'tip-lifted':svg(50,box(0,23,3,12,.8)+box(4,23,3,12,.4,RED)+box(8,23,4,12,.8)+box(13,23,4,9.5,.4)+box(18,23,31,15)+'<path transform="rotate(-13 14 11)" d="M2.5 8.5H39.5Q41 8.5 41 10V11.5L38.5 14H36L33 11.7H16.5V17.5H12.8V11.7H2.5A1.6 1.6 0 0 1 2.5 8.5Z"/>'+line('M46.5 12.5Q48 8 46.5 3.5M44.3 5.6L46.4 3.2L48.8 5',1.6)),
+ 'cut-on':svg(58,box(0,18.5,1.8,11,.6)+box(2.5,18.5,1.8,11,.3,BLUE)+box(5,18.5,2.4,11,.6)+line('M9.5 11.2H57V25.8H9.5ZM33 11.2V13.4M33 23.6V25.8',1.7)+'<path fill-rule="evenodd" d="M12.5 18.5C17.5 17.7 19 14.2 25.5 14.2V22.8C19 22.8 17.5 19.3 12.5 18.5ZM16 18.1V18.9H20.6A1.3 1.3 0 1 0 20.6 18.1Z"/>'+box(26.6,18.5,4.4,8.6,.5)+box(32,18.5,21,6.4,1)+`<path d="M1 7.2H27A1.1 1.1 0 0 1 28.1 8.3L26.4 9.6H9.8V10.5H7.8V9.4H1A1.1 1.1 0 0 1 1 7.2Z"/>`),
+ 'tip-lifted':svg(50,box(0,23,3,12,.8)+box(4,23,3,12,.4,BLUE)+box(8,23,4,12,.8)+box(13,23,4,9.5,.4)+box(18,23,31,15)+'<path transform="rotate(-13 14 11)" d="M2.5 8.5H39.5Q41 8.5 41 10V11.5L38.5 14H36L33 11.7H16.5V17.5H12.8V11.7H2.5A1.6 1.6 0 0 1 2.5 8.5Z"/>'+line('M46.5 12.5Q48 8 46.5 3.5M44.3 5.6L46.4 3.2L48.8 5',1.6)),
  'body-silver':pen('#fff'),'body-black':pen('#111'),'clipc-silver':plate('#fff'),'clipc-black':plate('#111'),
  'view-angle':eye(`<g transform="translate(8 25) rotate(-29) scale(.62)">${shut}</g>`),
  'view-side':eye(`<g transform="translate(5.6 18.5) scale(.62)">${shut}</g>`),
- 'view-top':eye(box(5,16,1.6,9,.4)+box(7.1,16,1.5,9,.2,RED)+box(9.1,16,1.8,9,.4)+'<path fill-rule="evenodd" d="M11.6 10.4H25V21.6H11.6ZM11.6 13.2V18.8H22A1 1 0 0 0 23 17.8V14.2A1 1 0 0 0 22 13.2Z"/>'+box(9.5,16,12.4,3.6,.8)+box(25.8,16,11.4,11.2,.6)+box(38,16,3,8,.6)),
- 'view-clip':eye('<path d="M9 7H34Q36 7 36 9V11L33 14H30L27 11H15V17H10.5V11H9A2 2 0 0 1 9 7Z"/>'+box(5.5,22,2.6,8,.6)+box(9,22,2.2,8,.3,RED)+box(12.2,22,5.4,7,.6)+body(18.5,22,22)),
+ 'view-top':eye(box(5,16,1.6,9,.4)+box(7.1,16,1.5,9,.2,BLUE)+box(9.1,16,1.8,9,.4)+'<path fill-rule="evenodd" d="M11.6 10.4H25V21.6H11.6ZM11.6 13.2V18.8H22A1 1 0 0 0 23 17.8V14.2A1 1 0 0 0 22 13.2Z"/>'+box(9.5,16,12.4,3.6,.8)+box(25.8,16,11.4,11.2,.6)+box(38,16,3,8,.6)),
+ 'view-clip':eye('<path d="M9 7H34Q36 7 36 9V11L33 14H30L27 11H15V17H10.5V11H9A2 2 0 0 1 9 7Z"/>'+box(5.5,22,2.6,8,.6)+box(9,22,2.2,8,.3,BLUE)+box(12.2,22,5.4,7,.6)+body(18.5,22,22)),
  'view-nib':eye('<path fill-rule="evenodd" d="M5 16C14 14.8 17 8 28 7.5Q31 7.5 31 10V22Q31 24.5 28 24.5C17 24 14 17.2 5 16ZM9 15.7V16.3H20.2A2.3 2.3 0 1 0 20.2 15.7Z"/>'+box(32.4,16,8.6,13)),
- 'view-knob':eye('<path fill-rule="evenodd" d="M36 16L29.5 27.3H16.5L10 16L16.5 4.7H29.5ZM23 7.7A8.3 8.3 0 1 0 23 24.3A8.3 8.3 0 1 0 23 7.7Z"/><circle cx="23" cy="16" r="5.8" fill="none" stroke="'+RED+'" stroke-width="2"/><circle cx="23" cy="16" r="3"/>')};
+ 'view-knob':eye('<path fill-rule="evenodd" d="M36 16L29.5 27.3H16.5L10 16L16.5 4.7H29.5ZM23 7.7A8.3 8.3 0 1 0 23 24.3A8.3 8.3 0 1 0 23 7.7Z"/><circle cx="23" cy="16" r="5.8" fill="none" stroke="'+BLUE+'" stroke-width="2"/><circle cx="23" cy="16" r="3"/>')};
 
-let S={clip:'tongue',pose:'open',body:'silver',clipc:'black',cut:'off',tip:'shut'};
+let S={clip:'collar',pose:'open',clipc:'black',cut:'off',tip:'shut'};
 const ok=s=>s&&CLIPS.some(c=>c.id===s.clip)&&BAR.every(([k,,o])=>k==='view'||s[k]===OFF[k]||o.some(q=>q[0]===s[k]));
-try{const s=JSON.parse(localStorage.getItem('pen'));if(ok(s))S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('notring'));if(ok(s))S=s}catch(e){}
 const clip=()=>CLIPS.find(c=>c.id===S.clip);
 let scene3d=null, view='angle';
 
@@ -269,7 +269,7 @@ $('wall').innerHTML=[0,1].map(i=>`<div class="wall">${CLIPS.filter(c=>!!c.idea==
  const pt=(c,k)=>c[k]?`<span class="pt"><i style="left:${c[k]/max[k]*100}%"></i><em style="left:${c[k]/max[k]*100}%">${k==='grip'&&c.least?'at least ':''}${say[k](c[k])}</em></span>`:`<span class="pt no"><em>${none[k](c)}</em></span>`;
  const scale=`<svg viewBox="0 0 63 8" aria-hidden="true">${rule(0,8,60,8,undefined,.3)}${[...Array(61)].map((_,i)=>rule(i,8,i,i%10?i%5?6.8:6:4.6,undefined,.2)).join('')}${[0,20,40,60].map(i=>letter(''+i,i+(i?0:.8),2.2,2.6)).join('')}</svg>`;
  const head=(k,t,u)=>`<span><b>${t}</b><small>${u}</small><span class="axis" style="display:block;margin-inline-start:calc((100% - var(--pad))*${low[k]/max[k]});width:calc((100% - var(--pad))*${1-low[k]/max[k]})"></span></span>`;
- $('table').innerHTML=`<div class="row key"><span class="pic">${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}${c.idea?'<small>idea</small>':''}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
+ $('table').innerHTML=`<div class="row key"><span class="pic">${scale}${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}${c.idea?'<small>idea</small>':''}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
 
 $('star').setAttribute('points',[...Array(26)].map((_,i)=>{const r=i%2?66+(i%3)*5:92+(i*7%4)*3,a=i/26*2*Math.PI;return `${(r*Math.cos(a)*1.02).toFixed(1)},${(r*Math.sin(a)*.78).toFixed(1)}`}).join(' '));
 
@@ -283,13 +283,13 @@ function draw(){
  $('tip-lifted').disabled=c.id==='collar';
  for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c===S.clip);
 }
-function set(o){const was=S;S={...S,...o};draw();try{localStorage.setItem('pen',JSON.stringify(S))}catch(e){}if(o.clip)sayClip();scene3d?.update(was)}
+function set(o){const was=S;S={...S,...o};draw();try{localStorage.setItem('notring',JSON.stringify(S))}catch(e){}if(o.clip)sayClip();scene3d?.update(was)}
 draw();sayClip();
 
 /* ---------- 3D. World is mm: x along the capped pen, z up through the clip. Drawn like a print: flat colour, dots for shade, black contour */
 async function load(){
  const r=await fetch('models.json');if(!r.ok)throw Error('models '+r.status);
- const total=5417397,rd=r.body.getReader(),parts=[];let n=0;
+ const total=5418566,rd=r.body.getReader(),parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('wait').textContent=`Drawing the pen, ${Math.min(99,Math.round(n/total*100))}%`}
  return JSON.parse(await new Blob(parts).text());
 }
@@ -352,14 +352,14 @@ function build(models){
   for(const q of shades)q.visible=false;U.pass.value=1;R.setRenderTarget(rt);R.clear();R.render(scn,c);R.setRenderTarget(null);
   for(const q of shades)q.visible=shadow;U.pass.value=0;R.render(scn,c);R.autoClear=false;R.render(film,eye);R.autoClear=true}
 
- const WHITE='#ffffff',INK='#111111',LOOK={silver:[WHITE,INK],black:['#1a1a1a',WHITE],steel:[WHITE,INK],plastic:['#1a1a1a',WHITE],rubber:['#1a1a1a','#1a1a1a'],red:['#e3241b',INK],brass:['#ffce00',INK],white:[WHITE,WHITE],clear:['#9fd3f5',INK]};
- const PEN={Section:['front','body'],KnurlGrip:['front','body','Section'],RingF:['front','rubber','Ring'],Housing:['nib','plastic','Nib'],Feed:['nib','plastic','Nib'],Nib:['nib','steel'],Converter:['conv','clear'],Barrel:['barrel','body'],KnurlTail:['barrel','body','Barrel'],RingT:['barrel','rubber','Ring'],Cap:['cap','body'],Knob:['knob','body'],RedRing:['knob','red','Knob'],KnurlKnob:['knob','body','Knob']};
+ const WHITE='#ffffff',INK='#111111',LOOK={silver:[WHITE,INK],black:['#1a1a1a',WHITE],steel:[WHITE,INK],plastic:['#1a1a1a',WHITE],rubber:['#1a1a1a','#1a1a1a'],red:['#e3241b',INK],blue:['#1463d8',INK],brass:['#ffce00',INK],white:[WHITE,WHITE],clear:['#9fd3f5',INK]};
+ const PEN={Section:['front','body'],KnurlGrip:['front','body','Section'],RingF:['front','rubber','Ring'],Housing:['nib','plastic','Nib'],Feed:['nib','plastic','Nib'],Nib:['nib','steel'],Converter:['conv','clear'],Barrel:['barrel','body'],KnurlTail:['barrel','body','Barrel'],RingT:['barrel','rubber','Ring'],Cap:['cap','body'],Knob:['knob','body'],EndRing:['knob','blue','Knob'],KnurlKnob:['knob','body','Knob']};
  const LEAN={Section:1,Barrel:-1,Cap:1,Knob:-1,clip:1,Converter:-1,Nib:1,Ring:1};
  const mat=(kind,id,o={})=>new T.ShaderMaterial({side:T.DoubleSide,clipping:true,vertexShader:VERT,fragmentShader:FRAG,uniforms:{base:{value:new T.Color(WHITE)},ink:{value:new T.Color(INK)},id:{value:id},kind:{value:kind},flat_:{value:o.flat?1:0},...U},...o.more});
  const G={};for(const n of ['front','nib','conv','barrel','cap','knob','clip']){G[n]=new T.Group();G[n].plane=new T.Plane(new T.Vector3(0,1,0),0);world.add(G[n])}
- const meshes=[],FACE=new T.PlaneGeometry(400,60).rotateX(Math.PI/2).translate(40,0,0);let number=0;
+ const meshes=[],FACE=new T.PlaneGeometry(400,60).rotateX(Math.PI/2).translate(40,0,0);own={};let number=0;                            // printed marks share the clip's number, so they get no outline of their own
  for(const m of models){
-  const [grp,look,part]=m.owner==='pen'?PEN[m.name]:['clip',m.name,'clip'],name=part||m.name,geo=geometry(m),id=++number,o=meshes.length*2;
+  const [grp,look,part]=m.owner==='pen'?PEN[m.name]:['clip',m.name,'clip'],name=part||m.name,geo=geometry(m),id=['mark','fine','clip'].includes(look)?(own[m.owner]??=++number):++number,o=meshes.length*2;
   const mesh=new T.Mesh(geo,mat(m.name.startsWith('Knurl')?1:0,id)),shade=new T.Mesh(geo,mat(0,id,{flat:1,more:{clipping:false,depthWrite:false}}));shade.renderOrder=-1;shade.frustumCulled=false;shades.push(shade);
   // cut face: count the part's surfaces behind the cut along each sight line; where they don't pair up the cut is through solid, so paint it there
   const count=[[T.BackSide,T.IncrementWrapStencilOp],[T.FrontSide,T.DecrementWrapStencilOp]].map(([side,op])=>{const c=new T.Mesh(geo,new T.MeshBasicMaterial({side,colorWrite:false,depthWrite:false,depthTest:false,clippingPlanes:[G[grp].plane],stencilWrite:true,stencilFunc:T.AlwaysStencilFunc,stencilFail:op,stencilZFail:op,stencilZPass:op}));c.renderOrder=o+1;return c});
@@ -370,7 +370,7 @@ function build(models){
  const colour=(k,look)=>{const [b,i]=LOOK[look];k.uniforms.base.value=new T.Color(b);k.uniforms.ink.value=new T.Color(i)};
  function paint(){
   for(const m of meshes){
-   colour(m.mesh.material,m.look==='body'?S.body:m.look==='clip'?S.clipc:m.look==='mark'?(S.clipc==='black'?'white':'black'):m.look);
+   colour(m.mesh.material,m.look==='body'?'silver':m.look==='clip'?S.clipc:['mark','fine'].includes(m.look)?(S.clipc==='black'?'white':'black'):m.look);
    m.all.visible=m.owner==='pen'||m.owner===S.clip;const cut=S.cut==='on',k=m.mesh.material;m.sec.visible=cut;const was=!!k.clippingPlanes;k.clippingPlanes=cut?[G[m.grp].plane]:null;if(was!==cut)k.needsUpdate=true}}
 
  // the drawing sheet the pen lies on: 5 mm squares, centre lines, the length, and the end of the pen projected across. It turns with the pen
@@ -393,7 +393,7 @@ function build(models){
   arc(e,0,Q,0,2*Math.PI,.2);ln(e,-13,e,13,.25,[9,1.4,1.4,1.4]);ln(x1+3,6.5,e-10,6.5,.2,[2,1]);ln(x1+3,-6.5,e-10,-6.5,.2,[2,1]);
   const V=[...Array(6)].map((_,i)=>[e+Q*Math.cos(i*P/3+P/6),Q*Math.sin(i*P/3+P/6)]);c.lineWidth=5;c.setLineDash([]);c.beginPath();V.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](X(x),Y(y)));c.closePath();c.stroke();arc(e,0,4.5,0,2*P,.35);
   V.forEach(([x,y],i)=>{const a=-(i*P/3+P/6)+P*2/3;arc(x,y,Q,a-.16,a+.16,.2);arc(x,y,Q,a+P*2/3-.16,a+P*2/3+.16,.2)});
-  ln(e-6.5,-9,e-6.5,-19,.2);ln(e+6.5,-9,e+6.5,-19,.2);ln(e-11,-17,e+11,-17);text('13',e,-23,5);tex.needsUpdate=true}
+  ln(e-6.5,9,e-6.5,19,.2);ln(e+6.5,9,e+6.5,19,.2);ln(e-11,17,e+11,17);text('13',e,23,5);tex.needsUpdate=true}
 
  // where each group sits: x, y, z and the cap's half turn
  const Z=[0,0,0,0],P=Math.PI,cap=q=>({cap:q,clip:q,knob:q}),all={front:Z,nib:Z,conv:Z,barrel:Z};
@@ -410,8 +410,8 @@ function build(models){
    for(const n in to)o[n]=mix(from[n],to[n],e);
    for(const n of ['cap','clip','knob']){const apart=mix(from[n].map((v,j)=>v-from.cap[j]),to[n].map((v,j)=>v-to.cap[j]),e);o[n]=c.map((v,j)=>v+apart[j])}
    return o}}
- function snap(){                                             // the cap has just gone home
-  const v=new T.Vector3(S.pose==='posted'?91:30,0,8).project(cam),e=$('snap');e.style.left=Math.max(110,Math.min(W-110,(v.x+1)/2*W))+'px';e.style.top=Math.max(90,(1-v.y)/2*H-50)+'px';e.style.animation='none';e.getBoundingClientRect();e.style.animation='snap 1.1s ease-out'}
+ function snap(){                                             // the cap has clicked shut. Posted, it is only held by the O-ring's grip
+  const v=new T.Vector3(30,0,8).project(cam),e=$('snap');e.style.left=Math.max(110,Math.min(W-110,(v.x+1)/2*W))+'px';e.style.top=Math.max(90,(1-v.y)/2*H-50)+'px';e.style.animation='none';e.getBoundingClientRect();e.style.animation='snap 1.1s ease-out'}
 
  // framing: stand back just far enough that the whole box is in view
  const ctl=new T.OrbitControls(cam,canvas);ctl.enableDamping=!still;ctl.dampingFactor=.12;ctl.maxPolarAngle=1.56;ctl.minDistance=45;ctl.maxDistance=900;ctl.screenSpacePanning=true;canvas.style.touchAction='pan-y';
@@ -431,7 +431,7 @@ function build(models){
  let live=0,asked=false;function wake(ms=400){live=Math.max(live,performance.now()+ms);if(!asked){asked=true;requestAnimationFrame(frame)}}
  let last=0;function frame(t){asked=false;
   const goal=S.tip==='lifted'?1:0,busy=tip!==goal;if(busy){const s=still?1:Math.min(.05,(t-last)/450);tip=goal>tip?Math.min(1,tip+s):Math.max(0,tip-s);raise(ease(tip))}last=t;let home=false;
-  if(move){const k=Math.min(1,(t-move.t0)/move.ms);now=k<1?move.f(Math.max(0,k)):move.to;place(now);if(k>=1){move=null;home=!!EXIT[S.pose]}}
+  if(move){const k=Math.min(1,(t-move.t0)/move.ms);now=k<1?move.f(Math.max(0,k)):move.to;place(now);if(k>=1){move=null;home=S.pose==='capped'}}
   if(fly){const k=ease(Math.min(1,Math.max(0,(t-fly.t0)/900)));const a=fly.p0.clone().sub(fly.q0),b=fly.p.clone().sub(fly.t),l=a.length()+(b.length()-a.length())*k;ctl.target.lerpVectors(fly.q0,fly.t,k);cam.position.copy(ctl.target).add(a.normalize().lerp(b.normalize(),k).normalize().multiplyScalar(l));if(k>=1)fly=null}
   ctl.update();const far=cam.position.distanceTo(ctl.target);print(world,cam,W,H,D,far,2*far*Math.tan(cam.fov*P/360)/H);if(home)snap();if(move||fly||busy||t<live)wake(0)}
  ctl.addEventListener('change',()=>wake(300));ctl.addEventListener('start',()=>{fly=null});
@@ -439,10 +439,12 @@ function build(models){
  // the small pictures, from the same meshes: each clip on its panel and in its row, and the pen in three states, to scale
  const shot=(scn,c,w,h,dpr,far,mm,shadow)=>{R.setPixelRatio(dpr);R.setSize(w,h,false);print(scn,c,w,h,dpr,far,mm,shadow);const i=new Image();i.alt='';i.src=canvas.toDataURL('image/png');return i};
  const flat=(x0,x1,z0,z1)=>{const c=new T.OrthographicCamera((x0-x1)/2,(x1-x0)/2,(z1-z0)/2,(z0-z1)/2,1,900);c.up.set(0,0,1);c.position.set((x0+x1)/2,-300,(z0+z1)/2);c.lookAt((x0+x1)/2,0,(z0+z1)/2);c.updateMatrixWorld();return c};
- {const c=new T.PerspectiveCamera(20,2.2,1,900);c.up.set(0,0,1);c.position.set(-40,-66,66);c.lookAt(1,0,1.5);const f=flat(-35,28,-6.6,13);
-  for(const k of CLIPS){const s=new T.Scene();for(const m of meshes)if(m.owner===k.id){const q=new T.Mesh(m.mesh.geometry,m.mesh.material.clone());Object.assign(q.material.uniforms,U);colour(q.material,m.look==='clip'?'black':m.look==='mark'?'white':m.look);s.add(q)}
-   document.querySelector(`#row-${k.id} .pic`).append(shot(s,f,315,98,2,300,.2,false));
-   if(on(k.c)==='#fff')s.children.forEach((q,i)=>{const l=meshes.filter(m=>m.owner===k.id)[i].look;if(l==='clip'||l==='mark')colour(q.material,l==='clip'?'silver':'black')});
+ {const c=new T.PerspectiveCamera(20,2.2,1,900);c.up.set(0,0,1);c.position.set(-40,-66,66);c.lookAt(1,0,1.5);const f=flat(-35,28,-6.6,13),above=new T.OrthographicCamera(-31.5,31.5,7.6,-7.6,1,900);above.position.set(-3.5,0,300);above.lookAt(-3.5,0,0);above.updateMatrixWorld();
+  for(const k of CLIPS){const s=new T.Scene();for(const m of meshes)if(m.owner===k.id){const q=new T.Mesh(m.mesh.geometry,m.mesh.material.clone());Object.assign(q.material.uniforms,U);colour(q.material,m.look==='clip'?'black':['mark','fine'].includes(m.look)?'white':m.look);s.add(q)}
+   document.querySelector(`#row-${k.id} .pic`).append(shot(s,f,315,98,2,300,.2,false),shot(s,above,315,76,2,300,.2,false));
+   // on the panels: a light clip, and only the main divisions, drawn heavier
+   const own=meshes.filter(m=>m.owner===k.id);[...s.children].forEach((q,i)=>{const l=own[i].look;if(l==='fine')s.remove(q);if(l==='clip'||l==='mark')colour(q.material,l==='clip'?'silver':'black');
+    if(l==='mark')for(const d of [-.2,.2]){const c=q.clone();c.position.x=d;s.add(c)}});
    $('clip-'+k.id).prepend(shot(s,c,264,120,2,100,.13,false))}}
  function lengths(){const at=S.cut;S={...S,cut:'off'};paint();raise(0);
   for(const [k,[x0,x1]] of Object.entries(VIEWS)){const show={open:['front','nib','conv','barrel'],bought:['nib','conv']}[k];place(POSE[k]||{...POSE.capped,nib:[-10,0,0,0]});for(const n in G)G[n].visible=!show||show.includes(n);
@@ -466,7 +468,7 @@ function build(models){
   if(was.cut!==S.cut&&S.cut==='on'&&view==='top'){view='angle';draw();go(view,S.pose)}
   if(was.tip!==S.tip&&S.tip==='lifted'&&S.pose!=='apart'&&!['clip','side'].includes(view)){view='clip';draw();go(view,S.pose)}
   if(was.pose!==S.pose||was.clip!==S.clip)plot();
-  if(['clip','body','clipc'].some(k=>was[k]!==S[k]))lengths();else paint();wake()}};
+  if(['clip','clipc'].some(k=>was[k]!==S[k]))lengths();else paint();wake()}};
 }
 load().then(build).catch(e=>{console.error(e);$('wait').textContent='The 3D view could not start in this browser.'});
 }

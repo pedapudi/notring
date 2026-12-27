@@ -2,9 +2,9 @@
 import sys, json, subprocess, os, gen, asm
 from concurrent.futures import ThreadPoolExecutor
 SC = os.path.expanduser("~/git/solidcraft/target/release/solidcraft-cli")
-DENS = dict(Section=2.70, Barrel=2.70, Cap=2.70, Knob=2.70, Clip=2.81, Nib=7.85, Housing=1.3, Feed=1.3, RedRing=1.2, RingF=1.2, RingT=1.2)
+DENS = dict(Section=2.70, Barrel=2.70, Cap=2.70, Knob=2.70, Clip=2.81, Nib=7.85, Housing=1.3, Feed=1.3, EndRing=1.2, RingF=1.2, RingT=1.2)
 CONVERTER = (3.1, 20.5 + 38)          # g (assumed, empty) and centre, mm from the grip face; the modelled envelope is not weighed
-CAP = ("Cap", "Clip", "Knob", "RedRing"); TIP = -23.7
+CAP = ("Cap", "Clip", "Knob", "EndRing"); TIP = -23.7
 
 def measure(job):
     L, steps = job; f = f"scratch/sweep_{L:g}"

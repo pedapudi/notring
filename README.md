@@ -31,3 +31,8 @@ into `docs/index.html`, so change them there too.
 Every dimension is a parameter in `gen.py` (`P`, `THREADS`). The assemblies have real threads. The part files for the shop have plain
 cylinders there, as JLCCNC asks, and the drawings specify the threads. The exception is the nib unit's thread: the shop leaves a plain 7.0 +0.1/0 hole
 in the section and you tap it (depths in the design notes). Knurls are plain diameters, also specified in the drawings. The nib unit's sizes and their sources are in the design notes.
+
+## Licence
+
+[Apache 2.0](LICENSE), for everything here: code, drawings, CAD files, pictures and the web page. It gives no rights in the names or marks of others. Rotring is a trademark of its owner,
+which has no part in this project.
