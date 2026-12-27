@@ -26,7 +26,7 @@ h1{font-size:clamp(44px,7vw,92px);line-height:.86;letter-spacing:-.045em}
 h1 svg,h2 svg{height:.86em;margin:0 .045em 0 .06em;vertical-align:-.085em}
 .scene{position:relative}
 #say{position:absolute;right:clamp(16px,2.6vw,36px);bottom:clamp(14px,2vw,24px);max-width:410px;background:#fff;color:#111;border:3px solid #111;padding:7px 12px 9px;font-size:17px;line-height:1.3;pointer-events:none}
-#say b{font:800 18px/1.3 Archivo,Arial,sans-serif;display:block}
+#say b{font:800 18px/1.3 Archivo,Arial,sans-serif}#say small{font-size:16px;color:var(--dim);margin-inline-start:9px}#say small::after{content:'\A';white-space:pre}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:21px}
 #snap{position:absolute;width:210px;margin:-105px 0 0 -105px;pointer-events:none;visibility:hidden}
 #snap text{font:62px Bangers,Impact,sans-serif}
@@ -157,10 +157,10 @@ const CLIPS=[
  {id:'peg',name:'Peg',c:'#e3241b',grip:3.8,lift:3.6,text:'Works like a clothes peg: press the orange end and the tip lifts 2.2 mm. The spring is the thin floor of the square opening.'},
  {id:'fold',name:'Fold',c:'#1463d8',grip:2.8,lift:5.1,text:'One strip, folded back over the knob. Nothing to press; it slides onto the pocket.'},
  {id:'scale',name:'Scale truss',c:'#ff7a1a',grip:4.2,lift:3.9,text:'A truss and a 40 mm ruler in one. The struts meet the ruled edge every 10 mm.'},
- {id:'lever',name:'Lever',idea:1,c:'#f191b8',grip:4.4,lift:3.7,text:'Press the orange tail and the tip lifts. Two milled parts, plus a pin and two small springs bought ready-made and fitted by hand.'},
+ {id:'lever',name:'Lever',idea:1,concept:1,c:'#f191b8',grip:4.4,lift:3.7,text:'Press the orange tail and the tip lifts. Two milled parts, plus a pin and two small springs bought ready-made and fitted by hand.'},
  {id:'flexure',name:'Flexure',idea:1,c:'#6b3fb0',grip:3.9,lift:3.0,text:'The Lever in one piece. A leaf 0.8 mm thick is both hinge and spring.'},
- {id:'roller',name:'Roller',idea:1,c:'#00a5a0',grip:4.3,lift:4.1,text:'Two tiny ball bearings on spring rails roll over the pocket edge.'},
- {id:'coil',name:'Coil',idea:1,c:'#a4cf3a',grip:3.8,lift:12,text:'One length of 1.2 mm spring wire, wound around a pin. It opens the widest by far.'},
+ {id:'roller',name:'Roller',idea:1,concept:1,c:'#00a5a0',grip:4.3,lift:4.1,text:'Two tiny ball bearings on spring rails roll over the pocket edge.'},
+ {id:'coil',name:'Coil',idea:1,concept:1,c:'#a4cf3a',grip:3.8,lift:12,text:'One length of 1.2 mm spring wire, wound around a pin. It opens the widest by far.'},
  {id:'facet',name:'Facet',idea:1,c:'#0c7a43',grip:3.3,text:'The hexagon’s side faces carry on up into the clip.'},
  {id:'ruler',name:'Ruler',idea:1,c:'#ffe88a',grip:3.6,lift:5.8,text:'A plain 40 mm ruler, with numbers. Half of what became the Scale truss.'},
  {id:'truss',name:'Truss',idea:1,c:'#1d2b80',grip:2,least:1,lift:4.9,text:'An open lattice, with the pen showing through. The other half of the Scale truss.'},
@@ -269,14 +269,14 @@ $('wall').innerHTML=[0,1].map(i=>`<div class="wall">${CLIPS.filter(c=>!!c.idea==
  const pt=(c,k)=>c[k]?`<span class="pt"><i style="left:${c[k]/max[k]*100}%"></i><em style="left:${c[k]/max[k]*100}%">${k==='grip'&&c.least?'at least ':''}${say[k](c[k])}</em></span>`:`<span class="pt no"><em>${none[k](c)}</em></span>`;
  const scale=`<svg viewBox="0 0 63 8" aria-hidden="true">${rule(0,8,60,8,undefined,.3)}${[...Array(61)].map((_,i)=>rule(i,8,i,i%10?i%5?6.8:6:4.6,undefined,.2)).join('')}${[0,20,40,60].map(i=>letter(''+i,i+(i?0:.8),2.2,2.6)).join('')}</svg>`;
  const head=(k,t,u)=>`<span><b>${t}</b><small>${u}</small><span class="axis" style="display:block;margin-inline-start:calc((100% - var(--pad))*${low[k]/max[k]});width:calc((100% - var(--pad))*${1-low[k]/max[k]})"></span></span>`;
- $('table').innerHTML=`<div class="row key"><span class="pic">${scale}${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
+ $('table').innerHTML=`<div class="row key"><span class="pic">${scale}${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}${c.concept?'<small>concept</small>':''}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
 
 $('star').setAttribute('points',[...Array(26)].map((_,i)=>{const r=i%2?66+(i%3)*5:92+(i*7%4)*3,a=i/26*2*Math.PI;return `${(r*Math.cos(a)*1.02).toFixed(1)},${(r*Math.sin(a)*.78).toFixed(1)}`}).join(' '));
 
 $('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;if(k!=='view')return set({[k]:S[k]===v&&OFF[k]||v});view=v;if(v==='nib'&&S.pose==='capped'&&S.cut==='off')set({pose:'open'});else scene3d?.go(v);draw()};
 $('wall').onclick=$('table').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;set({clip:b.dataset.c});if(b.closest('#table')){if(S.pose==='apart')set({pose:'capped'});scrollTo({top:0,behavior:still?'auto':'smooth'})}};
-function say(t,d){const b=document.createElement('b');b.textContent=t;$('say').replaceChildren(b,d)}
-function sayClip(){const c=clip();say(c.name,c.text)}
+function say(t,d,tag=''){const b=document.createElement('b'),i=document.createElement('small');b.textContent=t;i.textContent=tag;$('say').replaceChildren(b,i,d)}
+function sayClip(){const c=clip();say(c.name,c.text,c.concept?'concept':'')}
 function draw(){
  const c=clip(),r=document.documentElement.style;r.setProperty('--field',c.c);r.setProperty('--on',on(c.c));r.setProperty('--ring',c.c===BLUE?'initial':BLUE);   // on its own blue the ring would vanish, so there it is black or white
  for(const b of $('bar').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===(b.dataset.k==='view'?view:S[b.dataset.k]));
