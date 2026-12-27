@@ -265,7 +265,7 @@ $('more').innerHTML=[['Grip','The cap clears the knurl by 0.2 mm. The core is t
 /* ---------- page */
 $('bar').innerHTML=BAR.map(([k,t,o])=>`<div class="seg" id="${k}" role="group" aria-label="${t}">${o.map(([v,n])=>`<button id="${k}-${v}" data-k="${k}" data-v="${v}" aria-label="${n}">${ICON[k+'-'+v]}</button>`).join('')}</div>`).join('');
 $('wall').innerHTML=[0,1].map(i=>`<div class="wall">${CLIPS.filter(c=>!!c.idea===!!i).map(c=>`<button id="clip-${c.id}" data-c="${c.id}" style="--c:${c.c};--o:${on(c.c)}"><span>${c.name}</span></button>`).join('')}</div>`).join('');
-{const max={grip:4.4,lift:12},say={grip:v=>v+' N',lift:v=>v+' mm'},low={grip:2,lift:3},none={grip:c=>'–',lift:c=>c.turn?'adjustable':c.id==='collar'?'–':'not calculated'};
+{const max={grip:4.4,lift:12},say={grip:v=>v+' N',lift:v=>v+' mm'},low={grip:2,lift:3},none={grip:c=>'–',lift:c=>c.turn?'adjustable':'–'};
  const pt=(c,k)=>c[k]?`<span class="pt"><i style="left:${c[k]/max[k]*100}%"></i><em style="left:${c[k]/max[k]*100}%">${k==='grip'&&c.least?'at least ':''}${say[k](c[k])}</em></span>`:`<span class="pt no"><em>${none[k](c)}</em></span>`;
  const scale=`<svg viewBox="0 0 63 8" aria-hidden="true">${rule(0,8,60,8,undefined,.3)}${[...Array(61)].map((_,i)=>rule(i,8,i,i%10?i%5?6.8:6:4.6,undefined,.2)).join('')}${[0,20,40,60].map(i=>letter(''+i,i+(i?0:.8),2.2,2.6)).join('')}</svg>`;
  const head=(k,t,u)=>`<span><b>${t}</b><small>${u}</small><span class="axis" style="display:block;margin-inline-start:calc((100% - var(--pad))*${low[k]/max[k]});width:calc((100% - var(--pad))*${1-low[k]/max[k]})"></span></span>`;
