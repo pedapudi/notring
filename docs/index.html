@@ -114,9 +114,9 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 
 <section class="band" style="padding-top:0"><div class="in">
  <h2>Wider, for longer sessions</h2>
- <p class="lead">nOtring is 13 mm across where the 600 is about 11, to give the hand more to hold over a long session. It is aluminium where the 600 is brass, and weighs about 26 g with the cap off.</p>
- <svg class="draw" id="d-open" role="img" aria-label="Open: nOtring 132.7 mm long, Rotring 600 about 127 mm"></svg>
- <svg class="draw" id="d-posted" role="img" aria-label="Posted: nOtring 178.4 mm long, Rotring 600 about 171 mm"></svg>
+ <p class="lead">nOtring is 13 mm across, to give the hand more to hold over a long session. It is aluminium, and weighs about 26 g with the cap off.</p>
+ <svg class="draw" id="d-open" role="img" aria-label="Open: nOtring 132.7 mm long"></svg>
+ <svg class="draw" id="d-posted" role="img" aria-label="Posted: nOtring 178.4 mm long"></svg>
  <div class="rings">
   <svg id="joint" viewBox="-10 -8.6 25.2 19.2" role="img" aria-label="Section B, where the cap closes over the barrel, 13 mm across the flats"></svg>
   <p class="lead">At B the cap closes over the barrel and the barrel over the grip section, with the converter running through the middle. The walls are thinnest here, and they set the width.</p>
@@ -132,13 +132,13 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 
 <section class="band" style="padding-top:0"><div class="in">
  <h2>Twelve clips, or none</h2>
- <p class="lead">Here nOtring goes its own way. Unscrew the knob and the clip comes off. Another takes its place, or a plain collar for a pen with no clip. Four have shop drawings. Grip and opening are calculated.</p>
+ <p class="lead">Unscrew the knob and the clip comes off. Another takes its place, or a plain collar for a pen with no clip. Four have shop drawings. Grip and opening are calculated.</p>
  <div id="table"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
  <div class="block"><h2 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="var(--ring,#fff)" stroke-width="2.4"/></svg>tring</h2>
-  <div><small>After</small><b>Rotring 600</b></div><div><small>Material</small><b>Aluminium</b></div><div><small>Across flats</small><b>13 mm</b></div><div><small>Capped</small><b>142.7 mm</b></div>
+  <div><small>Material</small><b>Aluminium</b></div><div><small>Across flats</small><b>13 mm</b></div><div><small>Capped</small><b>142.7 mm</b></div><div><small>Posted</small><b>178.4 mm</b></div>
   <div><small>Nib</small><b>JoWo #6</b></div><div><small>Converter</small><b>Schmidt K5</b></div><div><small>Weight, open</small><b>About 26 g</b></div>
   <a href="https://github.com/pedapudi/notring"><span><small style="color:#ccc">Open source, Apache 2.0</small><b>Drawings, STEP files, code</b></span></a>
  </div>
@@ -227,20 +227,20 @@ const upright=(x,y,t,h,a,col='var(--ink)')=>{const w=Math.min(h,4),tip=d=>`<path
  return [-y,y].map(v=>rule(a,v,x+h*.4,v,col,h*.06)).join('')+rule(x,-y,x,y,col,h*.06)+tip(-1)+tip(1)+letter(t,x,-y-h*.95,h,col)};
 
 /* the pen from the side. x runs along the capped pen from the grip face; the hexagon is 38 mm of cap and 61 of barrel on both pens */
-const VIEWS={capped:[-33.7,109],open:[-23.7,109],posted:[-23.7,154.7],bought:[-33.7,104.5]},WAS={capped:[-30,109.7,'139.7'],open:[-18,109,'127'],posted:[-16.3,154.7,'171']};
+const VIEWS={capped:[-33.7,109],open:[-23.7,109],posted:[-23.7,154.7],bought:[-33.7,104.5]},WAS=[-30,109.7,'139.7'];     // the 600, capped
 const picture=(k,x0,x1)=>`<image id="len-${k}" x="${x0-.3}" y="-12" width="${x1-x0+.6}" height="19"/>`;
 function draft(){
  const n=innerWidth<=560,h=n?5.6:2.7,q=n?2:1,red='#e3241b';
  for(const [k,[x0,x1]] of Object.entries(VIEWS)){
   let top=-13,low=8,d=rule(x0-4,0,x1+4,0,undefined,.16,AXIS)+picture(k,x0,x1);
-  if(k==='capped'){const [a,b,t]=WAS.capped;
+  if(k==='capped'){const [a,b,t]=WAS;
    d+=`<path d="M${a} -4.6H-8V-5.5H91V-4.6H109.7V4.6H91V5.5H-8V4.6H${a}Z" fill="none" stroke="${red}" stroke-width=".4" stroke-dasharray="${GHOST}"/>`;
    top=-13-h*1.6;d+=dim(-8,30,top+h*.6,'38',h,-6.5,-6.5)+dim(30,91,top+h*.6,'61',h,-6.5,-6.5);
    for(const [l,x] of [['A',12],['B',29],['C',62],['D',101]])d+=rule(x,7.8,x,10.4,undefined,.55)+rule(x,-7.8,x,-10.2,undefined,.55)+[10.1,-9.9].map(v=>rule(x,v,x-3,v,undefined,.18)+`<path fill="var(--ink)" d="M${x-4.6} ${v}l2.2-.45v.9Z"/>`).join('')+letter(l,x,11.2+h*.7,h);
    d+=n?'':`<path d="M97 -4.6L101 -14.2H104" fill="none" stroke="${red}" stroke-width=".18"/><circle cx="97" cy="-4.7" r=".55" fill="#fff" stroke="${red}" stroke-width=".3"/><text x="105" y="-13.2" fill="${red}">Rotring 600</text>`;
    low=12.6+h*2.6;d+=dim(x0,x1,low,'142.7',h,4.5,4.5)+dim(a,b,low+h*1.7,t,h,4.6,4.6,red)+upright(x1+3+h,6.5,'13',h,x1-17)+upright(x1+5+h*2.7,5.5,'11',h,x1+4,red);low+=h*1.7;if(n)d+=`<text x="${a}" y="${low+h*1.9}" fill="${red}">Rotring 600</text>`,low+=h*1.2}
   else if(k==='bought'){low=9;d+=`<text x="${x0}" y="${12+h}">JoWo #6</text><text x="20" y="${12+h}">Schmidt K5</text>`;low=12+h}
-  else{const [a,b,t]=WAS[k];low=9+h*.8;d+=dim(x0,x1,low,(x1-x0).toFixed(1),h,4,4)+dim(x1-(b-a),x1,low+h*1.7,t,h,4,4,red);low+=h*1.7}
+  else{low=9+h*.8;d+=dim(x0,x1,low,(x1-x0).toFixed(1),h,4,4)}
   const e=$('d-'+k);e.setAttribute('viewBox',`${x0-4} ${top-h*.7} 190 ${low-top+h*1.6}`);
   const had=$('len-'+k)?.getAttribute('href');e.innerHTML=d;if(had)$('len-'+k).setAttribute('href',had)}
 }
