@@ -250,21 +250,22 @@ JLCCNC's automatic quotes of 26 December 2026: one pen, 6-day build, before ship
 | Cap | $53.86 | +/-0.05 |
 | Barrel | $47.17 | +/-0.05 |
 | Section | $30.57 | +/-0.05 |
-| Knob, before its hexagonal end | $17.98 | ISO 2768-m |
-| Four parts every pen needs | $149.58 | |
+| Knob | $21.76 | ISO 2768-m |
+| Four parts every pen needs | $153.36 | |
 
 | With | Its price | Whole pen |
 |---|---|---|
-| Collar, no clip | $14.65 | $164.23 |
-| Fold | $47.77 | $197.35 |
-| Peg | $49.27 | $198.85 |
-| Scale truss | $54.56 | $204.14 |
-| Tongue | $66.00 | $215.58 |
+| Collar, no clip | $14.65 | $168.01 |
+| Fold | $47.77 | $201.13 |
+| Peg | $49.27 | $202.63 |
+| Scale truss | $54.56 | $207.92 |
+| Tongue | $66.00 | $219.36 |
 
 - **Tolerance** was the cost that could go without changing the look. The first quote, at +/-0.02 (clip +/-0.05), was $276.88; looser tolerances took the same pen to $189.61.
   The section at +/-0.10 would save $3 more, but the O-ring would no longer be sure to seal.
 - **Rounding and chamfers** cost more than the growth from 12.7 to 13.0: $3.42 on the cap, $2.05 on the barrel and $4.33 on the truss clip, at the site's default
   settings. The truss's window chamfers are the dearest, $4.21 at the real settings. Its laser marking is $0.94.
+- **The knob's hexagonal end** and its ring cost $3.78. The hexagon is for looks, so it keeps the general tolerance.
 - **Time:** an 11-day build was about 11 % cheaper on earlier quotes.
 - **Copies:** two of everything cost $156.97 each on the 12.7 pen (not quoted again since). Each part line carries about $9 of engineering fee whatever the quantity,
   so fewer different parts and more copies are what lower the price from here.
