@@ -1,4 +1,4 @@
-# Fountain pen (drafting-tool style)
+# nOtring, a drafting-style fountain pen
 
 A hexagonal aluminium fountain pen after the Rotring 600: knurled round grip, push-on snap cap, JoWo #6 nib unit, Schmidt K5
 converter. 142.7 mm capped, 13.0 across the flats.
@@ -25,7 +25,7 @@ Reasons, sources and open questions are in [DESIGN_NOTES.md](DESIGN_NOTES.md).
     uv run --with playwright explorer_test.py # tries the page in Chrome
     python3 sweep.py 58 61 64                 # mass and balance at several barrel lengths
 
-`docs/` is the web page, served by GitHub Pages from `master`. Run `explorer.py` again after changing a part. The prices, grips and lengths on the page are typed
+`docs/` is the web page, served by GitHub Pages from `master`. Run `explorer.py` again after changing a part. The clips' grip and opening and the lengths on the page are typed
 into `docs/index.html`, so change them there too.
 
 Every dimension is a parameter in `gen.py` (`P`, `THREADS`). The assemblies have real threads. The part files for the shop have plain

@@ -300,11 +300,17 @@ $37.31 against $48.50 for the clip of that time. It bends for good at 2.3 mm of 
 
 ## The web page
 
-`docs/index.html` borrows from four people, each for one job:
+`docs/index.html` tells the pen's story in order: what it takes from the Rotring 600, what was changed and why, the bought parts and public files, and the clips.
+It borrows from four people, each for one job:
 
 - **Ellsworth Kelly:** one flat colour to a panel. Each clip has its own, and picking a clip turns the whole stage that colour.
 - **Frank Stella:** bands with bare lines between them. Here they are true cross-sections of the pen, and the lines are its real gaps.
-- **Roy Lichtenstein:** the 3D view is drawn like a comic, with flat colour, a black contour and dots for shade. The dots stay out of the figures, where they would mean nothing.
-- **Edward Tufte:** every clip in one table, drawn to one scale, with each value written beside its mark. Price blocks are as wide as their share.
+- **Roy Lichtenstein:** the 3D view is drawn like a comic, with flat colour, a black contour and dots for shade.
+- **Edward Tufte:** every clip in one table, drawn to one scale, with each value written beside its mark. Prices are left off the page, because they depend on where the pen is made.
 
-The page is always on white paper, because the black contours disappear on a dark one.
+The measurements are drawn as on a drafting board, since the 600 came from a maker of drafting instruments. The pen lies on a squared sheet (5 mm) with its centre line, its length and its
+end view, which turn with it. Below, the capped pen carries the outline of the 600 as a red phantom line, set out from the sizes in the table at the top of these notes, with the two joints between
+cap and barrel lined up. The round ends of the 600 are drawn at 0.84 of its width, as measured on its tail. Section marks A to D lead to the cross-sections. Figures are drawn in single strokes (`GLYPH`), like template lettering.
+
+The page is always on white paper, because the black contours disappear on a dark one. The buttons are pictures built from a few shared pieces of the pen, with names for screen readers and on hover.
+The O of the wordmark is the pen seen from its end.

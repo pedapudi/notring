@@ -34,6 +34,7 @@ async def sequence(b):
     for a in ["pose-posted", "pose-capped", "pose-apart", "pose-open", "pose-posted", "cut-on", "body-black", "tip-lifted"]: await p.click("#" + a); await p.wait_for_timeout(300)
     for c in await p.evaluate("[...document.querySelectorAll('#wall button')].map(b=>b.id)"):
         await p.click("#" + c)
+        if c == "clip-collar" and await p.is_enabled("#tip-lifted"): p.errs.append("the collar cannot be lifted")
         if await p.get_attribute("#" + c, "aria-pressed") != "true": p.errs.append(c + " not selected")
     return p.errs
 
