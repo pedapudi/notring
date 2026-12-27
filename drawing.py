@@ -61,7 +61,9 @@ SHEETS = {
  "knob": (gen.knob, ["Knob"], AL, [
   (p['stub_end']-1, p['m8_minor']/2, thr("knob", 0, f"Blind: full thread x = {p['knob_rel_end']} to {p['stub_end']+0.1:.1f}, drill to {p['knob_hole_end']} plus its point. Plain dia {p['knob_rel']} +0.1/0 before it, to x = {p['knob_rel_end']}", " Screws on to the cap. Open end face square to the thread axis (it clamps the clip)")),
   (sum(kn['KnurlKnob'])/2, p['neck_d']/2, KN.format(p['neck_d'])),
-  (p['neck_end']+p['plate_t']+0.5+p['knob_kn_L']+0.4+p['end_L']/2, p['neck_d']/2-p['end_depth'], f"Groove {p['end_L']} wide x {p['end_depth']} deep, filled with blue enamel after anodising (by customer)")]),
+  (p['neck_end']+p['plate_t']+0.5+p['knob_kn_L']+0.4+p['end_L']/2, p['neck_d']/2-p['end_depth'], f"Groove {p['end_L']} wide x {p['end_depth']} deep, filled with blue enamel after anodising (by customer)"),
+  (p['knob_end']-p['fin_L']/2, p['fin_AF']/2, f"Hexagon {p['fin_AF']:g} +/-0.05 across flats, {p['fin_L']} long, on the thread axis. Any angle. Corners sharp, end edges chamfered {p['fin_ch']}"),
+  (p['knob_end']-p['fin_depth'], (p['fin_out']+p['fin_in'])/4, f"Ring groove in the end face, dia {p['fin_in']} to {p['fin_out']}, {p['fin_depth']} deep, flat floor. Filled like the other groove")]),
 }
 CLIP = [(z, y, view, t) for z, y, view, t in [
   (p['neck_end']+1, 0, "side", f"Hole dia 8.1 +0.1/0 through the washer end. Outline there R{p['plate_R']}, joined to the arm by R{p['plate_f']}"),

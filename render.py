@@ -36,10 +36,10 @@ def scene(state, steps_dir):
         st.append(gen.cmd("solid.move", bodies=[name], translate=[min(x, x + sign*L), 0, 0]))
         st += gen.paint([name])
     if state == "open":
-        st.append(gen.cmd("solid.move", bodies=["Cap", *clip_bodies(), "Knob", "EndRing", "KnurlKnob"], translate=[0, -24, 0]))
+        st.append(gen.cmd("solid.move", bodies=["Cap", *clip_bodies(), "Knob", *gen.END, "KnurlKnob"], translate=[0, -24, 0]))
     if state == "threads":                     # unscrewed: section out of the barrel, knob and clip off the cap
         for bodies, move in ((["Section", "Housing", "Feed", "Nib", "RingF", "KnurlGrip"], [-14, 0, 0]), (["Cap"], [30, -22, 0]),
-                             (clip_bodies(), [26, -22, 0]), (["Knob", "EndRing", "KnurlKnob"], [16, -22, 0])):
+                             (clip_bodies(), [26, -22, 0]), (["Knob", *gen.END, "KnurlKnob"], [16, -22, 0])):
             st.append(gen.cmd("solid.move", bodies=bodies, translate=move))
     return st
 

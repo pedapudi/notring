@@ -29,6 +29,9 @@ What makes it recognisable, and how each feature is used here:
 - **Flat, straight clip** wrapped round the cap neck. Not copied: the first clip is a ruler (see Scale truss clip).
   The band is kept as a turned ring, for looks only.
 - **Ring under the end cap.** Copied as an enamel-filled groove, but in blue. "Rotring" means "red ring" and a red one is that company's mark.
+- **Hexagonal end.** Not on the 600. The knob's last 0.8 is a hexagon, 9 across flats, with a second blue ring let into its end: the pen's cross-section, and the O of the wordmark.
+  It is turned round, then six flats are milled. The knob screws on, so the hexagon stops at any angle to the pen's flats. One flat is a sixth of a turn, 0.125 of thread:
+  taking up to that much off the knob's seat brings it into line, for one clip at a time.
 - **Left out:** the logo, and the nib-size window with its rotating sleeve, which needs two more parts.
 
 Why this pen is 2 mm thicker: the section-to-barrel joint sets the size, not the nib, so a slimmer nib unit alone changes nothing.
@@ -236,7 +239,7 @@ that keys the clips. It is 12.7 across, like the cap's band, and inside the hexa
   Forming can push a thin wall out of round, so the drawings ask for cut. The grip has 1.3 of wall before knurling and 0.9 under it.
 - Clip: 7075, "bead blasting + anodising", +/-0.10. The site has no slot for a drawing at that setting when there are no threads, so copy the
   toleranced dimensions of `clip.pdf` into the remark (500 characters at most). For the millimetre lines also select laser marking and attach `clip_laser.dxf`.
-- The ring groove is filled by hand with enamel after anodising.
+- The knob's two ring grooves are filled by hand with enamel after anodising.
 
 ## Cost
 
@@ -247,7 +250,7 @@ JLCCNC's automatic quotes of 26 December 2026: one pen, 6-day build, before ship
 | Cap | $53.86 | +/-0.05 |
 | Barrel | $47.17 | +/-0.05 |
 | Section | $30.57 | +/-0.05 |
-| Knob | $17.98 | ISO 2768-m |
+| Knob, before its hexagonal end | $17.98 | ISO 2768-m |
 | Four parts every pen needs | $149.58 | |
 
 | With | Its price | Whole pen |

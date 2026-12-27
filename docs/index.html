@@ -97,7 +97,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 <section aria-label="The pen in 3D">
  <div class="scene"><div class="stage" id="stage">
   <canvas id="gl" tabindex="0" aria-label="The pen in 3D. Arrow keys turn it."></canvas>
-  <div class="top"><h1 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="#1463d8" stroke-width="2.4"/></svg>tring</h1></div>
+  <div class="top"><h1 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="var(--ring,#111)" stroke-width="2.4"/></svg>tring</h1></div>
   <svg id="snap" viewBox="-105 -105 210 210" aria-hidden="true"><polygon id="star" fill="#ffce00" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text text-anchor="middle" y="21" fill="#e3241b" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">SNAP!</text></svg>
   <p id="wait" role="status">Drawing the pen</p>
  </div>
@@ -108,7 +108,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 
 <section class="band"><div class="in">
  <h2>After the Rotring 600</h2>
- <p class="lead">Rotring began making the 600 fountain pen in 1989 and has not reissued it. nOtring imitates it openly, as flattery: the hexagon, the stepped round ends, the diamond knurling, the cap that snaps on with its flats in line, the black <span style="white-space:nowrap">O-ring</span> on the tail. The ring at the end is blue where the 600’s is red. The hexagon even keeps its lengths, 38 mm on the cap and 61 mm on the barrel.</p>
+ <p class="lead">Rotring began making the 600 fountain pen in 1989 and has not reissued it. nOtring imitates it openly, as flattery: the hexagon, the stepped round ends, the diamond knurling, the cap that snaps on with its flats in line, the black <span style="white-space:nowrap">O-ring</span> on the tail. The ring at the end is blue where the 600’s is red, and the last step is a small hexagon. The body even keeps the 600’s lengths, 38 mm on the cap and 61 mm on the barrel.</p>
  <svg class="draw" id="d-capped" role="img" aria-label="Capped: nOtring 142.7 mm long and 13 mm across the flats, over the outline of the Rotring 600, 139.7 mm long and about 11 mm across. On both, the hexagon is 38 mm long on the cap and 61 mm on the barrel."></svg>
 </div></section>
 
@@ -137,7 +137,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
- <div class="block"><h2 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="#fff"/><circle r="3.55" fill="none" stroke="#1463d8" stroke-width="2.4"/></svg>tring</h2>
+ <div class="block"><h2 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="var(--ring,#fff)" stroke-width="2.4"/></svg>tring</h2>
   <div><small>After</small><b>Rotring 600</b></div><div><small>Material</small><b>Aluminium</b></div><div><small>Across flats</small><b>13 mm</b></div><div><small>Capped</small><b>142.7 mm</b></div>
   <div><small>Nib</small><b>JoWo #6</b></div><div><small>Converter</small><b>Schmidt K5</b></div><div><small>Weight, open</small><b>About 26 g</b></div>
   <a href="https://github.com/pedapudi/notring"><span><small style="color:#ccc">Open source, Apache 2.0</small><b>Drawings, STEP files, code</b></span></a>
@@ -173,7 +173,7 @@ const PARTS={
  Section:['Grip section','Knurled, 10.45 mm across. Aluminium.'],
  Barrel:['Barrel','81.5 mm long, with a knurled tail that takes the cap. Aluminium.'],
  Cap:['Cap','Keyed by the hexagon and held by an O-ring. Aluminium.'],
- Knob:['Knob','Unscrew it to change the clip. The blue ring is enamel, filled in by hand.'],
+ Knob:['Knob','Unscrew it to change the clip. It ends in a hexagon. The blue rings are enamel, filled in by hand.'],
  Nib:['Nib unit','JoWo #6, bought. It screws into the grip section.'],
  Converter:['Converter','Schmidt K5, bought. It holds the ink.'],
  Ring:['O-ring','9 × 1 mm, bought. The front one snaps the cap shut; the one on the tail grips it when posted.']};
@@ -278,7 +278,7 @@ $('wall').onclick=$('table').onclick=e=>{const b=e.target.closest('[data-c]');if
 function say(t,d){const b=document.createElement('b');b.textContent=t;$('say').replaceChildren(b,d)}
 function sayClip(){const c=clip();say(c.name,c.text)}
 function draw(){
- const c=clip(),r=document.documentElement.style;r.setProperty('--field',c.c);r.setProperty('--on',on(c.c));
+ const c=clip(),r=document.documentElement.style;r.setProperty('--field',c.c);r.setProperty('--on',on(c.c));r.setProperty('--ring',c.c===BLUE?'initial':BLUE);   // on its own blue the ring would vanish, so there it is black or white
  for(const b of $('bar').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===(b.dataset.k==='view'?view:S[b.dataset.k]));
  $('tip-lifted').disabled=c.id==='collar';
  for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c===S.clip);
@@ -290,7 +290,7 @@ draw();sayClip();
 async function load(){
  const r=await fetch('models.json',{cache:'no-cache'});   // ask whether a stored copy is still current: an old one does not fit a new page
  if(!r.ok)throw Error('models '+r.status);
- const total=5418566,rd=r.body.getReader(),parts=[];let n=0;
+ const total=5444203,rd=r.body.getReader(),parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('wait').textContent=`Drawing the pen, ${Math.min(99,Math.round(n/total*100))}%`}
  return JSON.parse(await new Blob(parts).text());
 }
@@ -327,7 +327,7 @@ void main(){
  float s=gl_FrontFacing?1.:-1.;vec3 N=normalize(n)*s;
  if(pass>.5){gl_FragColor=vec4(normalize(e).xy*s,z-far,kind>.5&&kind<1.5?-id:id);return;}
  if(kind>1.5){float u=(w.x*(kind-3.)+w.z)/1.5,f=fwidth(u);float l=1.-smoothstep(.07,.07+f,abs(fract(u)-.5));gl_FragColor=vec4(mix(base,ink,l*(1.-smoothstep(.25,.5,f))),1.);return;}
- float t=dot(N,normalize(vec3(-.3,-.45,.84)));
+ float t=dot(N,normalize(vec3(-.5,-.45,.74)));
  if(kind>.5){float f=fwidth(t)+.02;gl_FragColor=vec4(mix(ink,base,smoothstep(.42-f,.42+f,t)),1.);return;}
  float dark=smoothstep(.72,-.25,t);dark=dark<.16?0.:dark*.78;                     // light faces stay bare paper
  gl_FragColor=vec4(mix(base,ink,dots(dark)),1.);
@@ -354,7 +354,7 @@ function build(models){
   for(const q of shades)q.visible=shadow;U.pass.value=0;R.render(scn,c);R.autoClear=false;R.render(film,eye);R.autoClear=true}
 
  const WHITE='#ffffff',INK='#111111',LOOK={silver:[WHITE,INK],black:['#1a1a1a',WHITE],steel:[WHITE,INK],plastic:['#1a1a1a',WHITE],rubber:['#1a1a1a','#1a1a1a'],red:['#e3241b',INK],blue:['#1463d8',INK],brass:['#ffce00',INK],white:[WHITE,WHITE],clear:['#9fd3f5',INK]};
- const PEN={Section:['front','body'],KnurlGrip:['front','body','Section'],RingF:['front','rubber','Ring'],Housing:['nib','plastic','Nib'],Feed:['nib','plastic','Nib'],Nib:['nib','steel'],Converter:['conv','clear'],Barrel:['barrel','body'],KnurlTail:['barrel','body','Barrel'],RingT:['barrel','rubber','Ring'],Cap:['cap','body'],Knob:['knob','body'],EndRing:['knob','blue','Knob'],KnurlKnob:['knob','body','Knob']};
+ const PEN={Section:['front','body'],KnurlGrip:['front','body','Section'],RingF:['front','rubber','Ring'],Housing:['nib','plastic','Nib'],Feed:['nib','plastic','Nib'],Nib:['nib','steel'],Converter:['conv','clear'],Barrel:['barrel','body'],KnurlTail:['barrel','body','Barrel'],RingT:['barrel','rubber','Ring'],Cap:['cap','body'],Knob:['knob','body'],EndRing:['knob','blue','Knob'],EndDisc:['knob','blue','Knob'],KnurlKnob:['knob','body','Knob']};
  const LEAN={Section:1,Barrel:-1,Cap:1,Knob:-1,clip:1,Converter:-1,Nib:1,Ring:1};
  const mat=(kind,id,o={})=>new T.ShaderMaterial({side:T.DoubleSide,clipping:true,vertexShader:VERT,fragmentShader:FRAG,uniforms:{base:{value:new T.Color(WHITE)},ink:{value:new T.Color(INK)},id:{value:id},kind:{value:kind},flat_:{value:o.flat?1:0},...U},...o.more});
  const G={};for(const n of ['front','nib','conv','barrel','cap','knob','clip']){G[n]=new T.Group();G[n].plane=new T.Plane(new T.Vector3(0,1,0),0);world.add(G[n])}
