@@ -77,7 +77,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 .block{display:grid;grid-template-columns:2fr repeat(4,1fr);border:3px solid var(--ink);line-height:1.2}
 .block>*{padding:10px 14px 12px;border:solid var(--ink);border-width:0 0 1.5px 1.5px;margin:0 0 -1.5px -1.5px}.block small{display:block;font-size:15px;color:var(--dim)}.block b{font:700 17px/1.25 Archivo,Arial,sans-serif}
 .block h2{grid-row:span 2;font-size:clamp(44px,6vw,84px);line-height:.9;letter-spacing:-.045em;align-self:stretch;display:flex;align-items:center;max-width:none}
-.block a{background:var(--ink);color:#fff;text-decoration:none;display:flex;align-items:flex-end}.block a:hover{background:#e3241b}
+.block a{background:var(--ink);color:#fff;text-decoration:none;display:flex;align-items:flex-end}.block a:hover{background:#1463d8}
 
 @media(max-width:900px){
  .stage{height:min(52vh,470px)}#say{position:static;max-width:none;border-width:3px 0;padding:10px 16px 12px;min-height:116px}
@@ -98,7 +98,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
  <div class="scene"><div class="stage" id="stage">
   <canvas id="gl" tabindex="0" aria-label="The pen in 3D. Arrow keys turn it."></canvas>
   <div class="top"><h1 aria-label="nOtring">n<svg viewBox="-7.7 -6.7 15.4 13.4" aria-hidden="true"><path fill="currentColor" d="M7.5 0L3.75 6.5H-3.75L-7.5 0L-3.75-6.5H3.75Z"/><circle r="4.75" fill="var(--field)"/><circle r="3.55" fill="none" stroke="var(--ring,#111)" stroke-width="2.4"/></svg>tring</h1></div>
-  <svg id="snap" viewBox="-105 -105 210 210" aria-hidden="true"><polygon id="star" fill="#ffce00" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text text-anchor="middle" y="21" fill="#e3241b" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">SNAP!</text></svg>
+  <svg id="snap" viewBox="-105 -105 210 210" aria-hidden="true"><polygon id="star" fill="#ffce00" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text text-anchor="middle" y="21" fill="#ff7a1a" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">SNAP!</text></svg>
   <p id="wait" role="status">Drawing the pen</p>
  </div>
  <p id="say" aria-live="polite"></p></div>
@@ -132,7 +132,7 @@ button.row{border-top:1px solid var(--hair)}button.row:hover .nm{text-decoration
 
 <section class="band" style="padding-top:0"><div class="in">
  <h2>Twelve clips, or none</h2>
- <p class="lead">Here nOtring goes its own way. Unscrew the knob and the clip comes off. Another takes its place, or a plain collar for a pen with no clip. Four have shop drawings; eight are still ideas. Grip and opening are calculated.</p>
+ <p class="lead">Here nOtring goes its own way. Unscrew the knob and the clip comes off. Another takes its place, or a plain collar for a pen with no clip. Four have shop drawings. Grip and opening are calculated.</p>
  <div id="table"></div>
 </div></section>
 
@@ -153,11 +153,11 @@ const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion
 /* ---------- the options. grip: N on 1 mm of cloth; lift: mm the tip can open; c: the panel's colour */
 const CLIPS=[
  {id:'collar',name:'Collar',c:'#ffffff',text:'A plain ring in the clip’s place, for a pen that lives in a case or on a desk.'},
- {id:'tongue',name:'Tongue',c:'#ffce00',grip:2.8,lift:4.3,text:'A flat plate hung from a tongue cut out of its own middle. One edge is a ruler, marked every 5 mm. Press the red end and the tip lifts 1.9 mm.'},
- {id:'peg',name:'Peg',c:'#e3241b',grip:3.8,lift:3.6,text:'Works like a clothes peg: press the red end and the tip lifts 2.2 mm. The spring is the thin floor of the square opening.'},
+ {id:'tongue',name:'Tongue',c:'#ffce00',grip:2.8,lift:4.3,text:'A flat plate hung from a tongue cut out of its own middle. One edge is a ruler, marked every 5 mm. Press the orange end and the tip lifts 1.9 mm.'},
+ {id:'peg',name:'Peg',c:'#e3241b',grip:3.8,lift:3.6,text:'Works like a clothes peg: press the orange end and the tip lifts 2.2 mm. The spring is the thin floor of the square opening.'},
  {id:'fold',name:'Fold',c:'#1463d8',grip:2.8,lift:5.1,text:'One strip, folded back over the knob. Nothing to press; it slides onto the pocket.'},
  {id:'scale',name:'Scale truss',c:'#ff7a1a',grip:4.2,lift:3.9,text:'A truss and a 40 mm ruler in one. The struts meet the ruled edge every 10 mm.'},
- {id:'lever',name:'Lever',idea:1,c:'#f191b8',grip:4.4,lift:3.7,text:'Press the red tail and the tip lifts. Two milled parts, plus a pin and two small springs bought ready-made and fitted by hand.'},
+ {id:'lever',name:'Lever',idea:1,c:'#f191b8',grip:4.4,lift:3.7,text:'Press the orange tail and the tip lifts. Two milled parts, plus a pin and two small springs bought ready-made and fitted by hand.'},
  {id:'flexure',name:'Flexure',idea:1,c:'#6b3fb0',grip:3.9,lift:3.0,text:'The Lever in one piece. A leaf 0.8 mm thick is both hinge and spring.'},
  {id:'roller',name:'Roller',idea:1,c:'#00a5a0',grip:4.3,lift:4.1,text:'Two tiny ball bearings on spring rails roll over the pocket edge.'},
  {id:'coil',name:'Coil',idea:1,c:'#a4cf3a',grip:3.8,lift:12,text:'One length of 1.2 mm spring wire, wound around a pin. It opens the widest by far.'},
@@ -166,8 +166,8 @@ const CLIPS=[
  {id:'truss',name:'Truss',idea:1,c:'#1d2b80',grip:2,least:1,lift:4.9,text:'An open lattice, with the pen showing through. The other half of the Scale truss.'},
  {id:'ruling',name:'Ruling pen',idea:1,c:'#a3123a',grip:3.9,turn:1,text:'Two blades and a brass thumbscrew, after the draftsman’s ruling pen. The screw sets the gap.'}];
 const on=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]>.25?'#111':'#fff'};
-/* a part keeps its colour wherever it is cut or counted */
-const HUE={Cap:'#e3241b',Barrel:'#1463d8',Section:'#ffce00',Knob:'#ff7a1a',clip:'#0c7a43',Converter:'#111111',Nib:'#8a8a86',Ring:'#111111'};
+/* a part keeps its colour wherever it is cut. Three are enough: no two parts that touch share one */
+const HUE={Cap:'#ff7a1a',Barrel:'#1463d8',Section:'#ffce00',Knob:'#1463d8',clip:'#ffce00',Converter:'#111111',Nib:'#8a8a86',Ring:'#111111'};
 
 const PARTS={
  Section:['Grip section','Knurled, 10.45 mm across. Aluminium.'],
@@ -181,7 +181,7 @@ const BAR=[['pose','Position',[['capped','Capped'],['open','Open'],['posted','Po
 const OFF={cut:'off',tip:'shut'};                            // these two are single buttons, on or off
 
 /* ---------- the buttons' pictures, all built from the same few pieces of the pen. x: left end, y: centre line */
-const box=(x,y,w,h,r=.9,f='')=>`<rect x="${x}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"${f&&` fill="${f}"`}/>`,RED='#e3241b',BLUE='#1463d8';
+const box=(x,y,w,h,r=.9,f='')=>`<rect x="${x}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"${f&&` fill="${f}"`}/>`,ORANGE='#ff7a1a',BLUE='#1463d8';
 const nib=(x,y)=>`<path d="M${x} ${y}C${x+4} ${y-.5} ${x+5.5} ${y-3.2} ${x+10} ${y-3.2}V${y+3.2}C${x+5.5} ${y+3.2} ${x+4} ${y+.5} ${x} ${y}Z"/>`;
 const body=(x,y,w)=>box(x,y-2.9,w,3.2,.7)+box(x,y+2,w,5,.7);                              // the bare line is an edge of the hexagon
 const grip=(x,y)=>box(x,y,8,6.6),barrel=(x,y)=>body(x,y,22)+box(x+23,y,5,6.6),knob=(x,y)=>box(x,y,1.8,7.4,.6)+box(x+2.5,y,1.8,7.4,.3,BLUE)+box(x+5,y,2.4,7.4,.6);
@@ -191,7 +191,7 @@ const svg=(w,d,h=32)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${d}</svg
 const eye=d=>svg(46,line('M1 8V1H8M38 1H45V8M45 24V31H38M8 31H1V24',2)+d),shut=cap(0,0)+barrel(27.8,0);
 const slant=(f,d)=>svg(32,`<g transform="rotate(-45 16 16)" fill="${f}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${d}</g>`);
 const pen=f=>slant(f,'<path d="M-2 16C3 15.4 4 12.8 8 12.6V19.4C4 19.2 3 16.6-2 16Z"/><path d="M8 12.2H14.5V19.8H8ZM14.5 11H31V21H14.5Z"/><path fill="none" d="M14.5 14.2H31"/>');
-const plate=f=>slant(f,`<path fill-rule="evenodd" d="M0 11.5H32A2 2 0 0 1 34 13.5V18.5A2 2 0 0 1 32 20.5H0A2 2 0 0 1-2 18.5V13.5A2 2 0 0 1 0 11.5ZM16.5 13.9V18.1H29.5V13.9Z"/><path stroke="${RED}" stroke-width="1.8" d="M2.2 13.3V18.7M5.8 13.3V18.7M9.4 13.3V18.7"/>`);
+const plate=f=>slant(f,`<path fill-rule="evenodd" d="M0 11.5H32A2 2 0 0 1 34 13.5V18.5A2 2 0 0 1 32 20.5H0A2 2 0 0 1-2 18.5V13.5A2 2 0 0 1 0 11.5ZM16.5 13.9V18.1H29.5V13.9Z"/><path stroke="${ORANGE}" stroke-width="1.8" d="M2.2 13.3V18.7M5.8 13.3V18.7M9.4 13.3V18.7"/>`);
 const ICON={
  'pose-capped':svg(56,cap(0,18)+barrel(27.8,18)),
  'pose-open':svg(49,nib(0,6)+grip(10.8,6)+barrel(19.6,6)+cap(11,26.5)),
@@ -269,7 +269,7 @@ $('wall').innerHTML=[0,1].map(i=>`<div class="wall">${CLIPS.filter(c=>!!c.idea==
  const pt=(c,k)=>c[k]?`<span class="pt"><i style="left:${c[k]/max[k]*100}%"></i><em style="left:${c[k]/max[k]*100}%">${k==='grip'&&c.least?'at least ':''}${say[k](c[k])}</em></span>`:`<span class="pt no"><em>${none[k](c)}</em></span>`;
  const scale=`<svg viewBox="0 0 63 8" aria-hidden="true">${rule(0,8,60,8,undefined,.3)}${[...Array(61)].map((_,i)=>rule(i,8,i,i%10?i%5?6.8:6:4.6,undefined,.2)).join('')}${[0,20,40,60].map(i=>letter(''+i,i+(i?0:.8),2.2,2.6)).join('')}</svg>`;
  const head=(k,t,u)=>`<span><b>${t}</b><small>${u}</small><span class="axis" style="display:block;margin-inline-start:calc((100% - var(--pad))*${low[k]/max[k]});width:calc((100% - var(--pad))*${1-low[k]/max[k]})"></span></span>`;
- $('table').innerHTML=`<div class="row key"><span class="pic">${scale}${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}${c.idea?'<small>idea</small>':''}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
+ $('table').innerHTML=`<div class="row key"><span class="pic">${scale}${scale}</span><span class="nm"></span>${head('grip','Grip','on 1 mm of cloth')}${head('lift','Opens','before it bends')}</div>`+CLIPS.map(c=>`<button class="row" id="row-${c.id}" data-c="${c.id}" style="--c:${c.c}"><span class="pic"></span><span class="nm">${c.name}</span>${pt(c,'grip')}${pt(c,'lift')}</button>`).join('')}
 
 $('star').setAttribute('points',[...Array(26)].map((_,i)=>{const r=i%2?66+(i%3)*5:92+(i*7%4)*3,a=i/26*2*Math.PI;return `${(r*Math.cos(a)*1.02).toFixed(1)},${(r*Math.sin(a)*.78).toFixed(1)}`}).join(' '));
 
@@ -290,7 +290,7 @@ draw();sayClip();
 async function load(){
  const r=await fetch('models.json',{cache:'no-cache'});   // ask whether a stored copy is still current: an old one does not fit a new page
  if(!r.ok)throw Error('models '+r.status);
- const total=5444203,rd=r.body.getReader(),parts=[];let n=0;
+ const total=5444215,rd=r.body.getReader(),parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('wait').textContent=`Drawing the pen, ${Math.min(99,Math.round(n/total*100))}%`}
  return JSON.parse(await new Blob(parts).text());
 }
@@ -353,7 +353,7 @@ function build(models){
   for(const q of shades)q.visible=false;U.pass.value=1;R.setRenderTarget(rt);R.clear();R.render(scn,c);R.setRenderTarget(null);
   for(const q of shades)q.visible=shadow;U.pass.value=0;R.render(scn,c);R.autoClear=false;R.render(film,eye);R.autoClear=true}
 
- const WHITE='#ffffff',INK='#111111',LOOK={silver:[WHITE,INK],black:['#1a1a1a',WHITE],steel:[WHITE,INK],plastic:['#1a1a1a',WHITE],rubber:['#1a1a1a','#1a1a1a'],red:['#e3241b',INK],blue:['#1463d8',INK],brass:['#ffce00',INK],white:[WHITE,WHITE],clear:['#9fd3f5',INK]};
+ const WHITE='#ffffff',INK='#111111',LOOK={silver:[WHITE,INK],black:['#1a1a1a',WHITE],steel:[WHITE,INK],plastic:['#1a1a1a',WHITE],rubber:['#1a1a1a','#1a1a1a'],blue:['#1463d8',INK],orange:['#ff7a1a',INK],yellow:['#ffce00',INK],brass:['#ffce00',INK],white:[WHITE,WHITE],clear:['#9fd3f5',INK]};
  const PEN={Section:['front','body'],KnurlGrip:['front','body','Section'],RingF:['front','rubber','Ring'],Housing:['nib','plastic','Nib'],Feed:['nib','plastic','Nib'],Nib:['nib','steel'],Converter:['conv','clear'],Barrel:['barrel','body'],KnurlTail:['barrel','body','Barrel'],RingT:['barrel','rubber','Ring'],Cap:['cap','body'],Knob:['knob','body'],EndRing:['knob','blue','Knob'],EndDisc:['knob','blue','Knob'],KnurlKnob:['knob','body','Knob']};
  const LEAN={Section:1,Barrel:-1,Cap:1,Knob:-1,clip:1,Converter:-1,Nib:1,Ring:1};
  const mat=(kind,id,o={})=>new T.ShaderMaterial({side:T.DoubleSide,clipping:true,vertexShader:VERT,fragmentShader:FRAG,uniforms:{base:{value:new T.Color(WHITE)},ink:{value:new T.Color(INK)},id:{value:id},kind:{value:kind},flat_:{value:o.flat?1:0},...U},...o.more});
@@ -371,7 +371,7 @@ function build(models){
  const colour=(k,look)=>{const [b,i]=LOOK[look];k.uniforms.base.value=new T.Color(b);k.uniforms.ink.value=new T.Color(i)};
  function paint(){
   for(const m of meshes){
-   colour(m.mesh.material,m.look==='body'?'silver':m.look==='clip'?S.clipc:['mark','fine'].includes(m.look)?(S.clipc==='black'?'white':'black'):m.look);
+   colour(m.mesh.material,m.look==='body'?'silver':m.look==='clip'?S.clipc:['mark','fine'].includes(m.look)?(S.clipc!=='black'?'black':m.look==='mark'?'yellow':'white'):m.look);
    m.all.visible=m.owner==='pen'||m.owner===S.clip;const cut=S.cut==='on',k=m.mesh.material;m.sec.visible=cut;const was=!!k.clippingPlanes;k.clippingPlanes=cut?[G[m.grp].plane]:null;if(was!==cut)k.needsUpdate=true}}
 
  // the drawing sheet the pen lies on: 5 mm squares, centre lines, the length, and the end of the pen projected across. It turns with the pen
@@ -441,7 +441,7 @@ function build(models){
  const shot=(scn,c,w,h,dpr,far,mm,shadow)=>{R.setPixelRatio(dpr);R.setSize(w,h,false);print(scn,c,w,h,dpr,far,mm,shadow);const i=new Image();i.alt='';i.src=canvas.toDataURL('image/png');return i};
  const flat=(x0,x1,z0,z1)=>{const c=new T.OrthographicCamera((x0-x1)/2,(x1-x0)/2,(z1-z0)/2,(z0-z1)/2,1,900);c.up.set(0,0,1);c.position.set((x0+x1)/2,-300,(z0+z1)/2);c.lookAt((x0+x1)/2,0,(z0+z1)/2);c.updateMatrixWorld();return c};
  {const c=new T.PerspectiveCamera(20,2.2,1,900);c.up.set(0,0,1);c.position.set(-40,-66,66);c.lookAt(1,0,1.5);const f=flat(-35,28,-6.6,13),above=new T.OrthographicCamera(-31.5,31.5,7.6,-7.6,1,900);above.position.set(-3.5,0,300);above.lookAt(-3.5,0,0);above.updateMatrixWorld();
-  for(const k of CLIPS){const s=new T.Scene();for(const m of meshes)if(m.owner===k.id){const q=new T.Mesh(m.mesh.geometry,m.mesh.material.clone());Object.assign(q.material.uniforms,U);colour(q.material,m.look==='clip'?'black':['mark','fine'].includes(m.look)?'white':m.look);s.add(q)}
+  for(const k of CLIPS){const s=new T.Scene();for(const m of meshes)if(m.owner===k.id){const q=new T.Mesh(m.mesh.geometry,m.mesh.material.clone());Object.assign(q.material.uniforms,U);colour(q.material,m.look==='clip'?'black':m.look==='mark'?'yellow':m.look==='fine'?'white':m.look);s.add(q)}
    document.querySelector(`#row-${k.id} .pic`).append(shot(s,f,315,98,2,300,.2,false),shot(s,above,315,76,2,300,.2,false));
    // on the panels: a light clip, and only the main divisions, drawn heavier
    const own=meshes.filter(m=>m.owner===k.id);[...s.children].forEach((q,i)=>{const l=own[i].look;if(l==='fine')s.remove(q);if(l==='clip'||l==='mark')colour(q.material,l==='clip'?'silver':'black');

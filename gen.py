@@ -85,8 +85,8 @@ FINISHES = {   # render only
     "steel":  dict(color="#eceef0", pbr=dict(metallic=0.12, roughness=0.22, dielectric_ior=1.5)),
     "plastic": dict(color="#121315", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
     "white":  dict(color="#f4f4f2", pbr=dict(metallic=0.0, roughness=0.5, dielectric_ior=1.5)),
-    "blue":   dict(color="#1450c8", pbr=dict(metallic=0.0, roughness=0.45, dielectric_ior=1.5)),
-    "red":    dict(color="#c8141c", pbr=dict(metallic=0.0, roughness=0.45, dielectric_ior=1.5)),
+    # enamel. Blue: the pen's own rings. Orange: where a clip is pressed. Yellow: a scale to read
+    **{n: dict(color=c, pbr=dict(metallic=0.0, roughness=0.45, dielectric_ior=1.5)) for n, c in (("blue", "#1450c8"), ("orange", "#f26a12"), ("yellow", "#f7c600"))},
 }
 BODY = "silver"
 END = ("EndRing", "EndDisc")               # enamel
@@ -94,7 +94,7 @@ METAL = ("Cap", "Knob", "Collar", "Section", "Barrel")
 def paint(names):
     other = "black" if BODY == "silver" else "silver"
     look = lambda n: FINISHES[BODY if n in METAL or n.startswith("Knurl") else other if n == "Clip" else
-                              ("white" if other == "black" else "plastic") if n.startswith("Clip") else
+                              ("plastic" if other == "silver" else "yellow" if n.startswith("ClipFill") else "white") if n.startswith("Clip") else
                               "blue" if n in END else "steel" if n == "Nib" else "plastic"]
     return [cmd("appearance.assign", bodies=[n], **look(n)) for n in names]
 

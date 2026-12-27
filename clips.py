@@ -11,7 +11,7 @@ Z0, Z1, F = P['neck_end'], P['neck_end']+P['plate_t'], P['AF']/2
 LIP = P['flat_r']+P['flat_play']             # bears on the flat of the cap neck
 TIP = P['clip_tip']; END = 62.6              # the tail stops 1.1 short of the knob's end
 CH, CL, RC = 0.5, 0.3, 1.5                   # chamfer round the top; along the lower edges; corners seen from above
-GROOVES = [(56.2+2*i, 57.2+2*i) for i in range(3)]; GD = 0.2                      # thumb grip, filled with red enamel; 1.0 suits a 1 mm cutter
+GROOVES = [(56.2+2*i, 57.2+2*i) for i in range(3)]; GD = 0.2                      # thumb grip, filled with orange enamel; 1.0 suits a 1 mm cutter
 TICKS = [(TIP+d, 1.7 if d % 10 == 0 else 0.7) for d in range(5, 45, 5)]; TD = 0.2  # ruler divisions: position, length from the edge. The tens cross the whole rail: a shorter mark would leave a sliver
 
 def foot(pre, top): return [(TIP, top, 0), (TIP, F-pre+1.5, 0), (6.6, F-pre, 0.5), (8.8, F-pre, 0.5)]   # sloped lead-in, then the land that presses on the cap
@@ -71,8 +71,8 @@ def clip(name, pre=None):
 def marks(name):
     """Enamel in the grooves and divisions: assemblies only."""
     q = spec(name, 0); st = []; new = lambda n: dict(operation="new_body", body_name=n)
-    for n, loops, d, c in (("ClipRed", [rect(a, b, -q['w']+CH, q['w']-CH, 0) for a, b in GROOVES] if q['thumb'] else [], GD, "red"),
-                           ("ClipFill", [[(a, max(y, CH-q['w']), 0) for a, y, _ in l] for l in ticks(q)], TD, "white")):
+    for n, loops, d, c in (("ClipGrip", [rect(a, b, -q['w']+CH, q['w']-CH, 0) for a, b in GROOVES] if q['thumb'] else [], GD, "orange"),
+                           ("ClipFill", [[(a, max(y, CH-q['w']), 0) for a, y, _ in l] for l in ticks(q)], TD, "yellow")):
         for i, l in enumerate(loops): st += gen.on_top(f"{n}{i}", [l], q['T']-d, d-0.03, **new(f"{n}{i}")) + [cmd("appearance.assign", bodies=[f"{n}{i}"], **gen.FINISHES[c])]
     return st
 

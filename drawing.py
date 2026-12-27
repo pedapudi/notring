@@ -116,7 +116,7 @@ def notes_for(n, q):
               ((Z0-0.5, LIP), "side", (45.5, -3), f"KEY FACE, {LIP:.2f} +/-0.1 from the hole centre, flat across 8.2. Inside corner with the washer face R0.2 max: finish it from below"),
               ((7.7, f), "side", (13, 0.5), f"FOOT FACE, {f:.2f} +/-0.1 from the hole centre, parallel to the key face. It is meant to sit {clips.PRE[n]} lower than the cap it presses on")]
     end = ((TIPX+0.2, 0), "top", (0, 0), f"Chamfer {clips.CH} round the whole top edge, {clips.CL} along the lower outside edges. Corners R{clips.RC} seen from above")
-    red = ((clips.GROOVES[1][0]+0.5, w-1), "top", (58.7, w+4), f"3 grooves {clips.GROOVES[0][1]-clips.GROOVES[0][0]:.1f} wide x {clips.GD} deep, 2.0 apart (customer fills them with enamel)")
+    grip = ((clips.GROOVES[1][0]+0.5, w-1), "top", (58.7, w+4), f"3 grooves {clips.GROOVES[0][1]-clips.GROOVES[0][0]:.1f} wide x {clips.GD} deep, 2.0 apart (customer fills them with orange enamel)")
     if n == "tongue":
         t = q['thin'][1]-lo; own = [((40, 0), "top", (40, w+4), f"SPRING: this tongue is {t:.2f} +/-0.05 thick, milled down from the top. The plate round it is {T-lo:.1f}. Slots 1.4 wide, inside corners R0.69 or larger"),
                  ((Z0+1, 7.2), "side", (44.5, 13.5), f"The tongue hangs on this neck, {2*q['neck']:.1f} wide. GAP {lo-q['block']:.1f} +/-0.1 each side of it, milled from the sides, stops the tail"),
@@ -127,7 +127,7 @@ def notes_for(n, q):
     else:
         own = [((57.5, T-0.7), "side", (66.5, 9), f"SPRING: one strip {T-lo:.2f} +/-0.05 thick from here to the foot, and the same round the bend. {both}, inside bend R1.09"),
                ((22.7, 0), "top", (22.7, w+4), "6 windows 3.4 x 5.2, through, corners R0.7, 5.0 apart")]
-    return common + own + [end] + ([red] if q['thumb'] else [])
+    return common + own + [end] + ([grip] if q['thumb'] else [])
 
 TIPX = clips.TIP
 def flex_sheet(n):

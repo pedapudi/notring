@@ -47,7 +47,7 @@ def lever():
         for k in range(int(n*16)+1):
             a = 2*math.pi*k/16; g = k/(n*16); s = min(1, max(0, (g*n-0.8)/(n-1.6))); pts.append((z+1.6*math.cos(a), 1.6*math.sin(a), 6.655+H*s))
         st += sweep(f"Spring{i}", pts, 0.5); bodies.append(f"Spring{i}")
-    return st + look(["Bracket"], "black") + look(["Lever"], "red") + look(["Pin", *bodies], "steel")
+    return st + look(["Bracket"], "black") + look(["Lever"], "orange") + look(["Pin", *bodies], "steel")
 
 def sweep(name, pts, d, curve="sketch.spline3d"):
     """Wire of diameter d along 3D points (z, y, h)."""
@@ -72,8 +72,8 @@ def flexure():
     return st + look(["Clip"], "black") + fills([(56.0+1.5*i, 56.7+1.5*i) for i in range(4)], T, w)
 def fills(zs, T, w):
     st = []
-    for i, (a, b) in enumerate(zs): st += gen.block(f"R{i}", a, b, w-0.35, T-0.2, T-0.03, operation="new_body", body_name=f"Red{i}")
-    return st + look([f"Red{i}" for i in range(len(zs))], "red")
+    for i, (a, b) in enumerate(zs): st += gen.block(f"R{i}", a, b, w-0.35, T-0.2, T-0.03, operation="new_body", body_name=f"Grip{i}")
+    return st + look([f"Grip{i}" for i in range(len(zs))], "orange")
 
 # ---- Roller: two spring rails and a pair of ball bearings (681XZZ, 1.5 x 4 x 2) for a foot. Rungs every 10 mm from the roller
 RO = dict(z=7.5, D=4.0, rail=1.9, t=1.5, rung=1.3)

@@ -53,6 +53,20 @@ most likely to dent in a fall. Without the hexagonal key about 12.6 is possible 
 Grip, tail, cap neck and clip follow the body, so their widths keep the same ratio to it (tail 0.83, grip 0.80, neck 0.84). Grip and tail share the
 cap bore and the O-ring size, so they grow together. The ring in its groove, 11.3 across, must still pass the 11.56 socket.
 
+## Weight and balance
+
+Calculated from the model's volumes by `sweep.py`, with an assumed 3.1 g converter and no ink. Balance is measured from the nib's tip. A full converter adds about 0.9 g and moves the balance less than 1 mm forward.
+
+| | Length | Weight | Balance |
+|---|---|---|---|
+| Unposted | 132.7 mm | 25.9 g | 79 mm, 60 % of the length |
+| Posted, collar | 178.4 mm | 35.5 g | 98 mm, 55 % |
+| Posted, a clip | 178.4 mm | 37.0 to 38.6 g | 100 to 103 mm, 56 to 57 % |
+
+Against [204 measured fountain pens](https://www.vintagepens.com/pendata.pdf): the medians are 67.5 mm unposted and 90 mm posted, and the furthest back are 85 and 110. The nearest in weight are the Pelikan M800
+(20.25 g, 80 mm; posted 28.5 g, 95 mm) and M1000 (23.25 g, 85 mm; posted 32.25 g, 100 mm). So the balance is that of a large pen either way. Posted it is also long and heavy: the weight behind the grip pulls
+about twice as hard (21 N mm against 10, about a point 39 mm from the tip). It is meant to be written with unposted. No length was chosen for balance: 132.7 is 23.7 of nib, 30 of grip, 61 of hexagon and 18 of tail.
+
 ## Nib units considered
 
 | Unit | Housing thread | Notes |
@@ -138,7 +152,7 @@ from the tip and the plain rail at the fives. The tip face is zero.
   Between the windows only the two rails are counted, so the real clip is somewhat stiffer.
 - **Seating:** a lip bears on a flat milled on the cap neck, which stops the clip turning. The foot is cut 0.2 low, so it still presses on the cap with +/-0.1 on the clip,
   and being flat it lines the clip up with the hexagon.
-- **Scale:** the 5 mm divisions are milled, so they do not depend on laser marking; fill them with paint. The millimetres are optional laser lines.
+- **Scale:** the 5 mm divisions are milled, so they do not depend on laser marking; fill them with yellow enamel. The millimetres are optional laser lines.
   JLCCNC suggests a 3 mm margin around laser marks, which a ruler edge cannot give, so expect a question or an incomplete line.
 
 | JLCCNC limit | Clip |
@@ -239,7 +253,7 @@ that keys the clips. It is 12.7 across, like the cap's band, and inside the hexa
   Forming can push a thin wall out of round, so the drawings ask for cut. The grip has 1.3 of wall before knurling and 0.9 under it.
 - Clip: 7075, "bead blasting + anodising", +/-0.10. The site has no slot for a drawing at that setting when there are no threads, so copy the
   toleranced dimensions of `clip.pdf` into the remark (500 characters at most). For the millimetre lines also select laser marking and attach `clip_laser.dxf`.
-- The knob's two ring grooves are filled by hand with enamel after anodising.
+- Enamel goes in by hand after anodising: blue in the knob's two rings, orange in the grooves where a clip is pressed, yellow in the milled divisions of a scale. On a silver clip use black for the scale: yellow cannot be read there.
 
 ## Cost
 
