@@ -1,17 +1,58 @@
-"""Product-style renders. Usage: python3 render.py [capped|posted] yaw pitch name"""
-import json, sys, subprocess, os, gen, asm
+"""Product-style renders with real knurl geometry.
+Usage: python3 render.py silver|black [capped open posted detail ...]
+Knurl sleeves take ~30 s each, so they are built once into scratch/ and reused until their dimensions change."""
+import json, math, sys, subprocess, os, hashlib, gen, asm
+from concurrent.futures import ThreadPoolExecutor
 SC = os.path.expanduser("~/git/solidcraft/target/release/solidcraft-cli")
-def shot(posted, yaw, pitch, name, dist=240, fov=0.35, w=1800, h=700):
-    steps = asm.build(posted)
-    p = gen.P; bo = p['stub_L']+p['collar_L']
-    lo = -21.0
-    hi = bo+p['bar_L']+p['cap_L'] if posted else bo+p['bar_L']+p['tail_L']
-    if not posted: lo = min(lo, p['stub_L']-p['cap_L'])
-    xc = (lo+hi)/2
-    steps.append({"command": "render.camera.set", "params": {"camera": {"target": [xc, 0, 0], "yaw": yaw, "pitch": pitch, "distance": dist, "fov": fov}}})
-    os.makedirs("scratch", exist_ok=True)
-    json.dump({"commands": steps}, open("scratch/r.json", "w"))
-    r = subprocess.run([SC, "render", "scratch/r.json", "--out", f"build/{name}.png", "--width", str(w), "--height", str(h), "--overwrite"], capture_output=True, text=True)
-    print(name, r.returncode, r.stderr.strip()[-200:])
+OUT = os.path.abspath("scratch")
+# the sleeves stand in for the knurled surface, so the blanks under them are drawn below the valleys
+SHOW = dict(kn_blank=9.85, tail_kn_blank=10.1, knob_kn_blank=10.3)
+
+def sh(*a): return subprocess.run([SC, *a], capture_output=True, text=True)
+
+def knurl_step(name):
+    script = json.dumps({"commands": gen.knurl(name)})
+    path = f"{OUT}/{name}_{hashlib.sha1(script.encode()).hexdigest()[:8]}.step"
+    if not os.path.exists(path):
+        open(f"{OUT}/{name}.json", "w").write(script)
+        r = sh("run", f"{OUT}/{name}.json", "--out", path, "--quiet")
+        if r.returncode: sys.exit(f"{name}: {r.stderr[-300:]}")
+    return path
+
+def scene(state, steps_dir):
+    P = gen.P; saved = {k: P[k] for k in SHOW}; P.update(SHOW)
+    st = asm.build(state == "posted", threads=state == "threads")
+    P.update(saved)
+    place = {"section": (1, 0.0), "barrel": (1, P['sec_L']), "cap": asm.cap_place(state == "posted")}
+    for name, (part, start, L, _) in gen.knurl_zones().items():
+        sign, off = place[part]; x = off + sign*start
+        st.append(gen.cmd("file.insert_step", path=steps_dir[name]))
+        st.append(gen.cmd("solid.move", bodies=[name], translate=[min(x, x + sign*L), 0, 0]))
+        st += gen.paint([name])
+    if state == "open":
+        st.append(gen.cmd("solid.move", bodies=["Cap", "Clip", *gen.CLIP_MARKS, "Knob", "RedRing", "KnurlKnob"], translate=[0, -24, 0]))
+    if state == "threads":                     # unscrewed: section out of the barrel, knob and clip off the cap
+        for bodies, move in ((["Section", "Housing", "Feed", "Nib", "RingF", "KnurlGrip"], [-14, 0, 0]), (["Cap"], [30, -22, 0]),
+                             (["Clip", *gen.CLIP_MARKS], [26, -22, 0]), (["Knob", "RedRing", "KnurlKnob"], [16, -22, 0])):
+            st.append(gen.cmd("solid.move", bodies=bodies, translate=move))
+    return st
+
+SHOTS = {  # state, target x/y, yaw, pitch, distance (yaw 0 looks along +Y, tail to the right)
+    "capped": ("capped", (38, 0), -0.35, 0.45, 250), "open": ("open", (42, -11), 0.0, 1.05, 255),
+    "posted": ("posted", (65, 0), -0.35, 0.45, 310), "detail": ("open", (0, -10), -0.3, 0.85, 120),
+    "threads": ("threads", (16, -11), -0.25, 0.8, 175),
+    "clip": ("capped", (-3, 2), math.pi - 0.6, 0.75, 130)}
+
+def shot(name, look, steps):
+    state, (x, y), yaw, pitch, dist = SHOTS[name]
+    st = scene(state, steps) + [gen.cmd("render.camera.set", camera=dict(target=[x, y, 0], yaw=yaw, pitch=pitch, distance=dist, fov=0.35))]
+    f = f"{OUT}/r_{look}_{name}.json"; json.dump({"commands": st}, open(f, "w"))
+    r = sh("render", f, "--out", f"build/{look}_{name}.png", "--width", "1800", "--height", "900" if state != "capped" else "700", "--overwrite")
+    return f"{look}_{name} rc={r.returncode} {r.stderr.strip()[-250:]}"
+
 if __name__ == "__main__":
-    shot(int(sys.argv[1] == "posted"), float(sys.argv[2]), float(sys.argv[3]), sys.argv[4])
+    look = sys.argv[1]; names = sys.argv[2:] or ["capped", "open", "posted"]
+    gen.BODY = look; os.makedirs(OUT, exist_ok=True)
+    with ThreadPoolExecutor(3) as ex:
+        steps = dict(zip(gen.knurl_zones(), ex.map(knurl_step, gen.knurl_zones())))
+    for n in names: print(shot(n, look, steps))

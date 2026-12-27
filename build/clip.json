@@ -1,0 +1,1489 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "ClipSide"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      -9.35
+     ],
+     [
+      5.0,
+      -8.35
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      -8.35
+     ],
+     [
+      6.280887,
+      -6.474415
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     6.280887,
+     -6.474415
+    ],
+    "through": [
+     6.424437,
+     -6.346281
+    ],
+    "end": [
+     6.611207,
+     -6.3
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      6.611207,
+      -6.3
+     ],
+     [
+      8.471814,
+      -6.3
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     8.471814,
+     -6.3
+    ],
+    "through": [
+     8.593885,
+     -6.319082
+    ],
+    "end": [
+     8.704309,
+     -6.374507
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      8.704309,
+      -6.374507
+     ],
+     [
+      10.37884,
+      -7.5706
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     10.37884,
+     -7.5706
+    ],
+    "through": [
+     10.792931,
+     -7.778443
+    ],
+    "end": [
+     11.250698,
+     -7.85
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.250698,
+      -7.85
+     ],
+     [
+      48.5,
+      -7.85
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     48.5,
+     -7.85
+    ],
+    "through": [
+     49.56066,
+     -7.41066
+    ],
+    "end": [
+     50.0,
+     -6.35
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      50.0,
+      -6.35
+     ],
+     [
+      50.0,
+      -5.05
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      50.0,
+      -5.05
+     ],
+     [
+      53.0,
+      -5.05
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.0,
+      -5.05
+     ],
+     [
+      53.0,
+      -9.35
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.0,
+      -9.35
+     ],
+     [
+      5.0,
+      -9.35
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 8.2,
+    "direction": "symmetric",
+    "operation": "new_body",
+    "body_name": "Clip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ClipPlate",
+    "offset": 51.0
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     4.38169,
+     4.243912
+    ],
+    "through": [
+     4.173094,
+     4.564342
+    ],
+    "end": [
+     4.1,
+     4.939636
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.1,
+      4.939636
+     ],
+     [
+      4.1,
+      9.35
+     ],
+     [
+      -4.1,
+      9.35
+     ],
+     [
+      -4.1,
+      4.939636
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -4.1,
+     4.939636
+    ],
+    "through": [
+     -4.173094,
+     4.564342
+    ],
+    "end": [
+     -4.38169,
+     4.243912
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -4.38169,
+     4.243912
+    ],
+    "through": [
+     0,
+     -6.1
+    ],
+    "end": [
+     4.38169,
+     4.243912
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 2.0,
+    "operation": "new_body",
+    "body_name": "Washer"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Clip",
+    "tools": [
+     "Washer"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "KnobHole",
+    "offset": 49.0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 8.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.0,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Windows"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     12.395694,
+     1.311255
+    ],
+    "through": [
+     12.192022,
+     2.190692
+    ],
+    "end": [
+     12.93734,
+     2.7
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.93734,
+      2.7
+     ],
+     [
+      17.06266,
+      2.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     17.06266,
+     2.7
+    ],
+    "through": [
+     17.807978,
+     2.190692
+    ],
+    "end": [
+     17.604306,
+     1.311255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      17.604306,
+      1.311255
+     ],
+     [
+      15.541645,
+      -0.586392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     15.541645,
+     -0.586392
+    ],
+    "through": [
+     15.0,
+     -0.797648
+    ],
+    "end": [
+     14.458355,
+     -0.586392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.458355,
+      -0.586392
+     ],
+     [
+      12.395694,
+      1.311255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     17.395694,
+     -0.511255
+    ],
+    "through": [
+     17.192022,
+     -1.390692
+    ],
+    "end": [
+     17.93734,
+     -1.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      17.93734,
+      -1.9
+     ],
+     [
+      22.06266,
+      -1.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     22.06266,
+     -1.9
+    ],
+    "through": [
+     22.807978,
+     -1.390692
+    ],
+    "end": [
+     22.604306,
+     -0.511255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      22.604306,
+      -0.511255
+     ],
+     [
+      20.541645,
+      1.386392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     20.541645,
+     1.386392
+    ],
+    "through": [
+     20.0,
+     1.597648
+    ],
+    "end": [
+     19.458355,
+     1.386392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      19.458355,
+      1.386392
+     ],
+     [
+      17.395694,
+      -0.511255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     22.395694,
+     1.311255
+    ],
+    "through": [
+     22.192022,
+     2.190692
+    ],
+    "end": [
+     22.93734,
+     2.7
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      22.93734,
+      2.7
+     ],
+     [
+      27.06266,
+      2.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     27.06266,
+     2.7
+    ],
+    "through": [
+     27.807978,
+     2.190692
+    ],
+    "end": [
+     27.604306,
+     1.311255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      27.604306,
+      1.311255
+     ],
+     [
+      25.541645,
+      -0.586392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     25.541645,
+     -0.586392
+    ],
+    "through": [
+     25.0,
+     -0.797648
+    ],
+    "end": [
+     24.458355,
+     -0.586392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      24.458355,
+      -0.586392
+     ],
+     [
+      22.395694,
+      1.311255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     27.395694,
+     -0.511255
+    ],
+    "through": [
+     27.192022,
+     -1.390692
+    ],
+    "end": [
+     27.93734,
+     -1.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      27.93734,
+      -1.9
+     ],
+     [
+      32.06266,
+      -1.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     32.06266,
+     -1.9
+    ],
+    "through": [
+     32.807978,
+     -1.390692
+    ],
+    "end": [
+     32.604306,
+     -0.511255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      32.604306,
+      -0.511255
+     ],
+     [
+      30.541645,
+      1.386392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.541645,
+     1.386392
+    ],
+    "through": [
+     30.0,
+     1.597648
+    ],
+    "end": [
+     29.458355,
+     1.386392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      29.458355,
+      1.386392
+     ],
+     [
+      27.395694,
+      -0.511255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     32.395694,
+     1.311255
+    ],
+    "through": [
+     32.192022,
+     2.190692
+    ],
+    "end": [
+     32.93734,
+     2.7
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      32.93734,
+      2.7
+     ],
+     [
+      37.06266,
+      2.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     37.06266,
+     2.7
+    ],
+    "through": [
+     37.807978,
+     2.190692
+    ],
+    "end": [
+     37.604306,
+     1.311255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      37.604306,
+      1.311255
+     ],
+     [
+      35.541645,
+      -0.586392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     35.541645,
+     -0.586392
+    ],
+    "through": [
+     35.0,
+     -0.797648
+    ],
+    "end": [
+     34.458355,
+     -0.586392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      34.458355,
+      -0.586392
+     ],
+     [
+      32.395694,
+      1.311255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     37.395694,
+     -0.511255
+    ],
+    "through": [
+     37.192022,
+     -1.390692
+    ],
+    "end": [
+     37.93734,
+     -1.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      37.93734,
+      -1.9
+     ],
+     [
+      42.06266,
+      -1.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     42.06266,
+     -1.9
+    ],
+    "through": [
+     42.807978,
+     -1.390692
+    ],
+    "end": [
+     42.604306,
+     -0.511255
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      42.604306,
+      -0.511255
+     ],
+     [
+      40.541645,
+      1.386392
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     40.541645,
+     1.386392
+    ],
+    "through": [
+     40.0,
+     1.597648
+    ],
+    "end": [
+     39.458355,
+     1.386392
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.458355,
+      1.386392
+     ],
+     [
+      37.395694,
+      -0.511255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3.5,
+    "start_offset": 6.85,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Divisions"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      9.5,
+      -3.5
+     ],
+     [
+      9.5,
+      -4.6
+     ],
+     [
+      10.5,
+      -4.6
+     ],
+     [
+      10.5,
+      -3.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     10.5,
+     -3.5
+    ],
+    "through": [
+     10.0,
+     -3.0
+    ],
+    "end": [
+     9.5,
+     -3.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.5,
+      -2.9
+     ],
+     [
+      14.5,
+      -4.6
+     ],
+     [
+      15.5,
+      -4.6
+     ],
+     [
+      15.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     15.5,
+     -2.9
+    ],
+    "through": [
+     15.0,
+     -2.4
+    ],
+    "end": [
+     14.5,
+     -2.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      19.5,
+      -3.5
+     ],
+     [
+      19.5,
+      -4.6
+     ],
+     [
+      20.5,
+      -4.6
+     ],
+     [
+      20.5,
+      -3.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     20.5,
+     -3.5
+    ],
+    "through": [
+     20.0,
+     -3.0
+    ],
+    "end": [
+     19.5,
+     -3.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      24.5,
+      -2.9
+     ],
+     [
+      24.5,
+      -4.6
+     ],
+     [
+      25.5,
+      -4.6
+     ],
+     [
+      25.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     25.5,
+     -2.9
+    ],
+    "through": [
+     25.0,
+     -2.4
+    ],
+    "end": [
+     24.5,
+     -2.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      29.5,
+      -3.5
+     ],
+     [
+      29.5,
+      -4.6
+     ],
+     [
+      30.5,
+      -4.6
+     ],
+     [
+      30.5,
+      -3.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.5,
+     -3.5
+    ],
+    "through": [
+     30.0,
+     -3.0
+    ],
+    "end": [
+     29.5,
+     -3.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      34.5,
+      -2.9
+     ],
+     [
+      34.5,
+      -4.6
+     ],
+     [
+      35.5,
+      -4.6
+     ],
+     [
+      35.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     35.5,
+     -2.9
+    ],
+    "through": [
+     35.0,
+     -2.4
+    ],
+    "end": [
+     34.5,
+     -2.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.5,
+      -3.5
+     ],
+     [
+      39.5,
+      -4.6
+     ],
+     [
+      40.5,
+      -4.6
+     ],
+     [
+      40.5,
+      -3.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     40.5,
+     -3.5
+    ],
+    "through": [
+     40.0,
+     -3.0
+    ],
+    "end": [
+     39.5,
+     -3.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      -2.9
+     ],
+     [
+      44.5,
+      -4.6
+     ],
+     [
+      45.5,
+      -4.6
+     ],
+     [
+      45.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     45.5,
+     -2.9
+    ],
+    "through": [
+     45.0,
+     -2.4
+    ],
+    "end": [
+     44.5,
+     -2.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1,
+    "start_offset": 9.15,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      28.0,
+      -4.1,
+      7.85
+     ],
+     [
+      28.0,
+      4.1,
+      7.85
+     ]
+    ],
+    "distance": 0.3,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      28.0,
+      4.1,
+      9.35
+     ],
+     [
+      53.0,
+      0,
+      9.35
+     ],
+     [
+      53.0,
+      0,
+      -6.1
+     ],
+     [
+      53.0,
+      -4.1730938938719495,
+      4.564342
+     ],
+     [
+      53.0,
+      -4.1,
+      4.994818
+     ],
+     [
+      53.0,
+      -4.1,
+      7.144818
+     ],
+     [
+      53.0,
+      4.1730938938719495,
+      4.564342
+     ],
+     [
+      53.0,
+      4.1,
+      4.994818
+     ],
+     [
+      53.0,
+      4.1,
+      7.144818
+     ]
+    ],
+    "distance": 0.3,
+    "body": "Clip",
+    "tangent_chain": false
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      15.0,
+      2.7,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      20.0,
+      -1.9,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      25.0,
+      2.7,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      30.0,
+      -1.9,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      35.0,
+      2.7,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      40.0,
+      -1.9,
+      9.35
+     ]
+    ],
+    "distance": 0.2,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      5.0,
+      4.1,
+      8.85
+     ]
+    ],
+    "radius": 2.0,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Clip"
+    ],
+    "color": "#26282b",
+    "pbr": {
+     "metallic": 0.25,
+     "roughness": 0.5,
+     "dielectric_ior": 1.5
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_Collar"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      49.6,
+      5.6
+     ],
+     [
+      49.6,
+      6.05
+     ],
+     [
+      49.9,
+      6.35
+     ],
+     [
+      52.7,
+      6.35
+     ],
+     [
+      53.0,
+      6.05
+     ],
+     [
+      53.0,
+      4.05
+     ],
+     [
+      51.0,
+      4.05
+     ],
+     [
+      51.0,
+      5.6
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "Collar"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Collar"
+    ],
+    "color": "#dfe2e6",
+    "pbr": {
+     "metallic": 0.12,
+     "roughness": 0.42,
+     "dielectric_ior": 1.5
+    }
+   }
+  }
+ ]
+}

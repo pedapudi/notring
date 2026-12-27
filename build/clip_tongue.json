@@ -1,0 +1,1728 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "ClipSide"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      -10.0
+     ],
+     [
+      5.0,
+      -7.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      -7.6
+     ],
+     [
+      6.455753,
+      -6.235231
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     6.455753,
+     -6.235231
+    ],
+    "through": [
+     6.613855,
+     -6.135035
+    ],
+    "end": [
+     6.797724,
+     -6.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      6.797724,
+      -6.1
+     ],
+     [
+      8.600362,
+      -6.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     8.600362,
+     -6.1
+    ],
+    "through": [
+     8.785768,
+     -6.135646
+    ],
+    "end": [
+     8.944737,
+     -6.2375
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      8.944737,
+      -6.2375
+     ],
+     [
+      10.365789,
+      -7.587499
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     10.365789,
+     -7.587499
+    ],
+    "through": [
+     10.842697,
+     -7.893063
+    ],
+    "end": [
+     11.398913,
+     -8.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.398913,
+      -8.0
+     ],
+     [
+      62.6,
+      -8.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      62.6,
+      -8.0
+     ],
+     [
+      62.6,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      62.6,
+      -10.0
+     ],
+     [
+      5.0,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 9.2,
+    "direction": "symmetric",
+    "operation": "new_body",
+    "body_name": "Clip"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      62.6,
+      -4.6,
+      9.2
+     ],
+     [
+      62.6,
+      4.6,
+      9.2
+     ]
+    ],
+    "radius": 1.5,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      25.0,
+      -4.6,
+      8.0
+     ],
+     [
+      25.0,
+      4.6,
+      8.0
+     ]
+    ],
+    "distance": 0.3,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      5.0,
+      -4.6,
+      9.2
+     ],
+     [
+      5.0,
+      4.6,
+      9.2
+     ]
+    ],
+    "radius": 1.5,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      28.0,
+      -4.6,
+      10.0
+     ],
+     [
+      28.0,
+      4.6,
+      10.0
+     ],
+     [
+      5.0,
+      0,
+      10.0
+     ],
+     [
+      62.6,
+      0,
+      10.0
+     ]
+    ],
+    "distance": 0.5,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ClipPlate",
+    "offset": 51.0
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     4.38169,
+     4.243912
+    ],
+    "through": [
+     4.173094,
+     4.564342
+    ],
+    "end": [
+     4.1,
+     4.939636
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.1,
+      4.939636
+     ],
+     [
+      4.1,
+      6.4
+     ],
+     [
+      -4.1,
+      6.4
+     ],
+     [
+      -4.1,
+      4.939636
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -4.1,
+     4.939636
+    ],
+    "through": [
+     -4.173094,
+     4.564342
+    ],
+    "end": [
+     -4.38169,
+     4.243912
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     -4.38169,
+     4.243912
+    ],
+    "through": [
+     0,
+     -6.1
+    ],
+    "end": [
+     4.38169,
+     4.243912
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 2.0,
+    "operation": "new_body",
+    "body_name": "Washer"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Clip",
+    "tools": [
+     "Washer"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "KnobHole",
+    "offset": 49.0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 8.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.0,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Box_Lip",
+    "offset": 50.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -4.1,
+      5.05
+     ],
+     [
+      4.1,
+      5.05
+     ],
+     [
+      4.1,
+      6.4
+     ],
+     [
+      -4.1,
+      6.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 1.0,
+    "operation": "join",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Box_Neck",
+    "offset": 51.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -1.7,
+      6.1
+     ],
+     [
+      1.7,
+      6.1
+     ],
+     [
+      1.7,
+      8.3
+     ],
+     [
+      -1.7,
+      8.3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 2.0,
+    "operation": "join",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      51.0,
+      0,
+      8.0
+     ]
+    ],
+    "radius": 0.8,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      51.0,
+      0,
+      6.4
+     ]
+    ],
+    "radius": 0.74,
+    "body": "Clip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cuts"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     11.0,
+     2.1
+    ],
+    "through": [
+     11.292893,
+     2.807107
+    ],
+    "end": [
+     12.0,
+     3.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.0,
+      3.1
+     ],
+     [
+      26.6,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     26.6,
+     3.1
+    ],
+    "through": [
+     27.307107,
+     2.807107
+    ],
+    "end": [
+     27.6,
+     2.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      27.6,
+      2.1
+     ],
+     [
+      27.6,
+      -2.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     27.6,
+     -2.1
+    ],
+    "through": [
+     27.307107,
+     -2.807107
+    ],
+    "end": [
+     26.6,
+     -3.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      26.6,
+      -3.1
+     ],
+     [
+      12.0,
+      -3.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     12.0,
+     -3.1
+    ],
+    "through": [
+     11.292893,
+     -2.807107
+    ],
+    "end": [
+     11.0,
+     -2.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.0,
+      -2.1
+     ],
+     [
+      11.0,
+      2.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.0,
+     2.39
+    ],
+    "through": [
+     30.202096,
+     1.902096
+    ],
+    "end": [
+     30.69,
+     1.7
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.69,
+      1.7
+     ],
+     [
+      53.0,
+      1.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.0,
+      1.7
+     ],
+     [
+      53.0,
+      -1.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.0,
+      -1.7
+     ],
+     [
+      30.69,
+      -1.7
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.69,
+     -1.7
+    ],
+    "through": [
+     30.202096,
+     -1.902096
+    ],
+    "end": [
+     30.0,
+     -2.39
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.0,
+      -2.39
+     ],
+     [
+      30.0,
+      -2.41
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.0,
+     -2.41
+    ],
+    "through": [
+     30.202096,
+     -2.897904
+    ],
+    "end": [
+     30.69,
+     -3.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.69,
+      -3.1
+     ],
+     [
+      53.41,
+      -3.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     53.41,
+     -3.1
+    ],
+    "through": [
+     54.110036,
+     -2.810036
+    ],
+    "end": [
+     54.4,
+     -2.11
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      54.4,
+      -2.11
+     ],
+     [
+      54.4,
+      2.11
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     54.4,
+     2.11
+    ],
+    "through": [
+     54.110036,
+     2.810036
+    ],
+    "end": [
+     53.41,
+     3.1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.41,
+      3.1
+     ],
+     [
+      30.69,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.69,
+     3.1
+    ],
+    "through": [
+     30.202096,
+     2.897904
+    ],
+    "end": [
+     30.0,
+     2.41
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.0,
+      2.41
+     ],
+     [
+      30.0,
+      2.39
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.0,
+    "start_offset": 7.5,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Thin"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     29.5,
+     2.2
+    ],
+    "through": [
+     29.705025,
+     2.694975
+    ],
+    "end": [
+     30.2,
+     2.9
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.2,
+      2.9
+     ],
+     [
+      49.6,
+      2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      49.6,
+      2.9
+     ],
+     [
+      49.6,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      49.6,
+      -2.9
+     ],
+     [
+      30.2,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     30.2,
+     -2.9
+    ],
+    "through": [
+     29.705025,
+     -2.694975
+    ],
+    "end": [
+     29.5,
+     -2.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      29.5,
+      -2.2
+     ],
+     [
+      29.5,
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "start_offset": 9.35,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Grooves"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      56.2,
+      5.6
+     ],
+     [
+      57.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      57.2,
+      5.6
+     ],
+     [
+      57.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      57.2,
+      -5.6
+     ],
+     [
+      56.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      56.2,
+      -5.6
+     ],
+     [
+      56.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      58.2,
+      5.6
+     ],
+     [
+      59.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      59.2,
+      5.6
+     ],
+     [
+      59.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      59.2,
+      -5.6
+     ],
+     [
+      58.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      58.2,
+      -5.6
+     ],
+     [
+      58.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      60.2,
+      5.6
+     ],
+     [
+      61.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      61.2,
+      5.6
+     ],
+     [
+      61.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      61.2,
+      -5.6
+     ],
+     [
+      60.2,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      60.2,
+      -5.6
+     ],
+     [
+      60.2,
+      5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 2,
+    "start_offset": 9.8,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Ruler"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      9.5,
+      -3.9
+     ],
+     [
+      10.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.5,
+      -3.9
+     ],
+     [
+      10.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.5,
+      -5.6
+     ],
+     [
+      9.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      9.5,
+      -5.6
+     ],
+     [
+      9.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.5,
+      -2.9
+     ],
+     [
+      15.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      15.5,
+      -2.9
+     ],
+     [
+      15.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      15.5,
+      -5.6
+     ],
+     [
+      14.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.5,
+      -5.6
+     ],
+     [
+      14.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      19.5,
+      -3.9
+     ],
+     [
+      20.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      20.5,
+      -3.9
+     ],
+     [
+      20.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      20.5,
+      -5.6
+     ],
+     [
+      19.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      19.5,
+      -5.6
+     ],
+     [
+      19.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      24.5,
+      -2.9
+     ],
+     [
+      25.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      25.5,
+      -2.9
+     ],
+     [
+      25.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      25.5,
+      -5.6
+     ],
+     [
+      24.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      24.5,
+      -5.6
+     ],
+     [
+      24.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      29.5,
+      -3.9
+     ],
+     [
+      30.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.5,
+      -3.9
+     ],
+     [
+      30.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      30.5,
+      -5.6
+     ],
+     [
+      29.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      29.5,
+      -5.6
+     ],
+     [
+      29.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      34.5,
+      -2.9
+     ],
+     [
+      35.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      35.5,
+      -2.9
+     ],
+     [
+      35.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      35.5,
+      -5.6
+     ],
+     [
+      34.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      34.5,
+      -5.6
+     ],
+     [
+      34.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.5,
+      -3.9
+     ],
+     [
+      40.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      40.5,
+      -3.9
+     ],
+     [
+      40.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      40.5,
+      -5.6
+     ],
+     [
+      39.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.5,
+      -5.6
+     ],
+     [
+      39.5,
+      -3.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      -2.9
+     ],
+     [
+      45.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      45.5,
+      -2.9
+     ],
+     [
+      45.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      45.5,
+      -5.6
+     ],
+     [
+      44.5,
+      -5.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      44.5,
+      -5.6
+     ],
+     [
+      44.5,
+      -2.9
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 2,
+    "start_offset": 9.8,
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Clip"
+    ],
+    "color": "#26282b",
+    "pbr": {
+     "metallic": 0.25,
+     "roughness": 0.5,
+     "dielectric_ior": 1.5
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile_Knob"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      53.0,
+      4.1
+     ],
+     [
+      53.0,
+      5.45
+     ],
+     [
+      53.5,
+      5.45
+     ],
+     [
+      53.5,
+      5.35
+     ],
+     [
+      60.2,
+      5.35
+     ],
+     [
+      60.2,
+      5.45
+     ],
+     [
+      60.6,
+      5.45
+     ],
+     [
+      60.6,
+      5.25
+     ],
+     [
+      62.4,
+      5.25
+     ],
+     [
+      62.4,
+      5.45
+     ],
+     [
+      63.3,
+      5.45
+     ],
+     [
+      63.7,
+      5.05
+     ],
+     [
+      63.7,
+      0
+     ],
+     [
+      62.47812,
+      0
+     ],
+     [
+      60.3,
+      3.625
+     ],
+     [
+      55.5,
+      3.625
+     ],
+     [
+      55.5,
+      4.1
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "type": "world",
+     "axis": "X"
+    },
+    "angle": 360,
+    "body_name": "Knob"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Knob"
+    ],
+    "color": "#dfe2e6",
+    "pbr": {
+     "metallic": 0.12,
+     "roughness": 0.42,
+     "dielectric_ior": 1.5
+    }
+   }
+  }
+ ]
+}

@@ -1,10 +1,24 @@
 # Fountain pen (drafting-tool style)
 
-JoWo #6 nib (housing thread M7.4x0.5), international converter. Hexagonal (Rhodia scRipt / Kaweco Special style; `N` in gen.py) turned+milled aluminium for JLCCNC.
+A hexagonal aluminium fountain pen after the Rotring 600: knurled round grip, push-on snap cap, JoWo #6 nib unit, Schmidt K5
+converter. 142.7 mm capped, 13.0 across the flats.
 
-    python3 gen.py && python3 asm.py     # writes build/*.json
+- **Machined parts:** section, barrel, cap, knob, and either a clip or the plain collar that replaces it.
+- **Clips:** `clip` (the scale truss), `clip_tongue`, `clip_peg`, `clip_fold`. All fit the same cap and knob; none is chosen yet.
+- **Bought:** nib unit, converter, two 9 x 1 mm O-rings, an M7.5 x 0.5 plug tap.
+- **State:** quoted by JLCCNC at $164 without a clip and $197 to $216 with one, before shipping. Nothing has been made or tested.
+
+Reasons, sources and open questions are in [DESIGN_NOTES.md](DESIGN_NOTES.md).
+
+    python3 gen.py && python3 clips.py && python3 asm.py   # scripts in build/, and a table of walls and clearances
     SC=~/git/solidcraft/target/release/solidcraft-cli
-    $SC run build/cap.json --save build/cap.sc --out build/cap.step   # likewise section, barrel
-    $SC snapshot build/asm_posted.sc --out build/posted.png --view front
+    for p in section barrel cap knob collar clip clip_tongue clip_peg clip_fold nib; do $SC run build/$p.json --save build/$p.sc --out build/$p.step --quiet & done; wait
+    $SC run build/asm_posted.json --save build/asm_posted.sc --out build/pen_posted.step --quiet
+    uv run drawing.py                         # build/*.pdf, the drawings for the shop, and clip_laser.dxf
+    uv run clip_fea.py                        # stiffness and stress of the tongue, peg and fold clips
+    python3 render.py silver                  # or black; views: capped open posted detail clip threads
+    python3 sweep.py 58 61 64                 # mass and balance at several barrel lengths
 
-All dimensions are parameters in `gen.py` (`P`). Verify the nib-unit thread and flange with calipers before ordering.
+Every dimension is a parameter in `gen.py` (`P`, `THREADS`). The assemblies have real threads. The part files for the shop have plain
+cylinders there, as JLCCNC asks, and the drawings specify the threads. The exception is the nib unit's thread: the shop leaves a plain 7.0 +0.1/0 hole
+in the section and you tap it (depths in the design notes). Knurls are plain diameters, also specified in the drawings. The nib unit's sizes and their sources are in the design notes.
