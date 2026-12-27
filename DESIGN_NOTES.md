@@ -182,6 +182,22 @@ Calculated with `clip_fea.py` (linear, 0.7 mm mesh), not tested.
 - **Likely shop questions:** the corners behind the key face must be finished from below. Two radii on the Tongue are slightly under JLCCNC's depth/10 + 0.5:
   the slots (0.69 against 0.70) and the lower corner under the tail (0.74 against about 0.8).
 
+## Earlier clip ideas
+
+Kept in `clip_ideas.py` on the same washer end, so all fit the same cap and knob. None has a shop drawing or a price. Grip is on 1 mm of cloth; lift is how far the tip opens
+before the clip bends for good. Both are calculated by hand, not tested. Facet, Ruler, Truss and Ruling pen were worked out for the 12.7 mm body.
+
+| Idea | Grip, N | Lift, mm | What it is |
+|---|---|---|---|
+| Lever | 4.4 | 3.7 | Milled bracket and lever, with a stock pin and two stock springs fitted by hand |
+| Flexure | 3.9 | 3.0 | The lever in one piece: a 0.8 mm leaf is both hinge and spring. Led to Tongue, Peg and Fold |
+| Roller | 4.3 | 4.1 | Two spring rails carrying a pair of small ball bearings |
+| Coil | 3.8 | 12 | One length of 1.2 mm spring wire, wound twice each side of a pin |
+| Facet | 3.3 | not worked out | The hexagon's side faces carried up into the clip |
+| Ruler | 3.6 | 5.8 | A plain 40 mm scale; became the scale truss |
+| Truss | at least 2 | 4.9 | An open lattice; became the scale truss |
+| Ruling pen | 3.9 | set by a screw | Two blades and a brass thumbscrew. The lower blade still overlaps the cap by 0.15 mm |
+
 ## Without a clip: the collar
 
 The pen must also work with no clip. The knob cannot simply be screwed on without one: it clamps the clip's 2 mm washer, and its thread meets the plain part of the
@@ -203,7 +219,7 @@ that keys the clips. It is 12.7 across, like the cap's band, and inside the hexa
 - The threads and their pilot sizes are in one table, `THREADS` in `gen.py`. The assemblies cut real helices from it; the shop's STEP files
   keep plain cylinders, because JLCCNC asks for the pilot hole only and cuts threads from the drawing. The assemblies show the nib thread as it is after tapping.
   Pilot holes: 7.0, 9.53, 7.25. Blanks for the outside threads: 9.93 and 7.9. All lie inside the ISO 965 limits for 6H and 6g, which `gen.py` checks.
-- In the assemblies the male threads are turned to the angle where they mesh (`MESH` in `asm.py`). The interference check then finds no
+- In the assemblies the male threads are turned to the angle where they mesh (`MESH` in `asm.py`). The interference check (`clash.py`) then finds no
   overlap at any thread.
 - Grooves are 1.0 mm wide or more, so that a 1 mm cutter fits.
 - JLCCNC takes threads, tolerances and finish from the 2D drawing only, so upload each STEP with the PDF of the same name and
@@ -281,3 +297,14 @@ $37.31 against $48.50 for the clip of that time. It bends for good at 2.3 mm of 
 - JLCCNC: [ordering](https://jlccnc.com/help/article/cnc-machining-ordering-guidelines),
   [design guideline](https://jlccnc.com/help/article/CNC-Machining-Design-Guideline), [capabilities](https://jlccnc.com/capabilities/cnc-machining-service), [knurling](https://jlccnc.com/blog/knurling-cnc),
   [laser marking](https://jlccnc.com/help/article/uv-printing-laser-marking-design), [7075](https://jlccnc.com/help/article/Aluminum-7075-CNC-Machining), [SUS304](https://jlccnc.com/help/article/sus304-cnc-machining)
+
+## The web page
+
+`docs/index.html` borrows from four people, each for one job:
+
+- **Ellsworth Kelly:** one flat colour to a panel. Each clip has its own, and picking a clip turns the whole stage that colour.
+- **Frank Stella:** bands with bare lines between them. Here they are true cross-sections of the pen, and the lines are its real gaps.
+- **Roy Lichtenstein:** the 3D view is drawn like a comic, with flat colour, a black contour and dots for shade. The dots stay out of the figures, where they would mean nothing.
+- **Edward Tufte:** every clip in one table, drawn to one scale, with each value written beside its mark. Price blocks are as wide as their share.
+
+The page is always on white paper, because the black contours disappear on a dark one.

@@ -76,5 +76,8 @@ def marks(name):
         for i, l in enumerate(loops): st += gen.on_top(f"{n}{i}", [l], q['T']-d, d-0.03, **new(f"{n}{i}")) + [cmd("appearance.assign", bodies=[f"{n}{i}"], **gen.FINISHES[c])]
     return st
 
+# Everything that can go between the cap and the knob, drawn as it sits on the cap: set asm.CLIP to one of these
+ALL = {"scale": (lambda: gen.clip(pre=0), gen.clip_marks), **{n: (lambda n=n: clip(n, 0), lambda n=n: marks(n)) for n in CLIPS}, "collar": (gen.collar,)}
+
 if __name__ == "__main__":
     for n in CLIPS: json.dump({"commands": clip(n)}, open(f"build/clip_{n}.json", "w"), indent=1)
